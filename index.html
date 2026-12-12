@@ -437,8 +437,8 @@ const sBell=()=>{[1568,2093,1568,2093].forEach((f,i)=>tone(f,.5,"sine",.18,i*.16
 let S=null,hist=[],seq=0,room=null,hostStarted=false,tvPeers=0,bcTvAt=0,roomOk=null,sendErr="";
 const hid=Math.random().toString(36).slice(2,10);
 function savedQs(){try{const t=localStorage.getItem(KEY);if(t){const v=JSON.parse(t);if(Array.isArray(v)&&v.length)return v}}catch(e){}return null}
-function fresh(qs){return{teams:[{name:"Group One",score:0},{name:"Group Two",score:0}],qs:qs||savedQs()||clone(DEF),qv:QV,gid:Math.random().toString(36).slice(2,8),qi:0,round:1,played:[],rev:[],strikes:0,bank:0,awarded:false,control:null,fo:{step:"buzz"},mult:1,over:false,showQ:true,xseq:0,xn:0,aseq:0,lastAward:null,lr:null}}
-function roundReset(){S.rev=[];S.strikes=0;S.bank=0;S.awarded=false;S.control=null;S.fo={step:"buzz"};S.mult=S.round>=4?3:S.round===3?2:1}
+function fresh(qs){return{teams:[{name:"Group One",score:0},{name:"Group Two",score:0}],qs:qs||savedQs()||clone(DEF),qv:QV,gid:Math.random().toString(36).slice(2,8),qi:0,round:1,played:[],rev:[],strikes:0,bank:0,awarded:false,control:null,fo:{step:"open"},mult:1,over:false,showQ:true,xseq:0,xn:0,aseq:0,lastAward:null,lr:null}}
+function roundReset(){S.rev=[];S.strikes=0;S.bank=0;S.awarded=false;S.control=null;S.fo={step:"open"};S.mult=S.round>=4?3:S.round===3?2:1}
 const ROUNDS=4;const tied=()=>S.teams[0].score===S.teams[1].score;
 const cur=()=>S.qs[S.qi];
 const nm=i=>S.teams[i].name.trim()||(i?"Right team":"Left team");
@@ -471,32 +471,22 @@ $("hpick").innerHTML=S.qs.map((q,i)=>`<option value="${i}"${i===S.qi?" selected"
 const h=hist[hist.length-1];$("bUndo").disabled=!h;{const u=h?`Undo: ${h.l}`:"Nothing to undo";$("bUndo").title=u;$("bUndo").setAttribute("aria-label",u)}foRender();
 $("bNext").textContent=S.over?"Start the next game":S.round>=ROUNDS&&!tied()?"Finish the game":"Next question";$("bLR").classList.toggle("gold",!!S.over);
 $("bAll").textContent=seqT&&!S.lr?"Stop revealing":"Reveal the rest";$("bAll").disabled=!seqT&&S.rev.length===q.a.length;conn()}
-function reveal(i){const a=cur().a;if(i<0||i>=a.length||S.rev.includes(i))return;const fo=foOn()&&S.fo.step==="ans",c=S.control,live=!fo&&c!=null&&!S.awarded&&!S.over,steal=live&&S.strikes>=3,clear=live&&!steal&&S.rev.length+1===a.length;
+function reveal(i){const a=cur().a;if(i<0||i>=a.length||S.rev.includes(i))return;const fo=foOn(),c=S.control,live=!fo&&c!=null&&!S.awarded&&!S.over,steal=live&&S.strikes>=3,clear=live&&!steal&&S.rev.length+1===a.length;
 const pts=(S.bank+(+a[i][1]||0))*S.mult;
-change(()=>{S.rev.push(i);if(!S.awarded)S.bank+=+a[i][1]||0;if(fo)foAnswer(i);else if(steal)awardIn(1-c);else if(clear)awardIn(c)},
-fo?`${nm(S.fo.turn)}: “${a[i][0]}”`:steal?`${nm(1-c)} stole ${pts} points with “${a[i][0]}”`:clear?`board cleared: ${pts} points to ${nm(c)}`:`revealed “${a[i][0]}”`)}
-/* face-off: the host taps who buzzed in first, then each team's answer. The #1 answer wins outright; otherwise the other team
-   answers and the higher-ranked answer wins. If both miss, the teams take turns until someone hits. The winner plays or passes. */
+change(()=>{S.rev.push(i);if(!S.awarded)S.bank+=+a[i][1]||0;if(steal)awardIn(1-c);else if(clear)awardIn(c)},
+fo?`face-off: “${a[i][0]}”`:steal?`${nm(1-c)} stole ${pts} points with “${a[i][0]}”`:clear?`board cleared: ${pts} points to ${nm(c)}`:`revealed “${a[i][0]}”`)}
+/* face-off: the host lets both players answer, taps any answer that's on the board (or "Not on the board" for a single X that
+   isn't a strike), then taps the team that won the face-off. The winner plays or passes. */
 const foOn=()=>!S.lr&&!S.over&&!S.awarded&&S.control==null&&!!S.fo;
-const foPts=i=>i>=0?+cur().a[i][1]||0:-1;
-function foAnswer(i){const f=S.fo,t=f.turn;
-if(f.n===0){if(i===0){foWin(t);return}f.a1=i;f.n=1;f.turn=1-t;if(i<0){S.xn=1;S.xseq++}return}
-if(f.n===1){if(i<0){S.xn=1;S.xseq++}if(f.a1<0&&i<0){f.n=2;f.turn=f.first;return}foWin(foPts(i)>foPts(f.a1)?t:f.first);return}
-if(i>=0)foWin(t);else{S.xn=1;S.xseq++;f.turn=1-t}}
-function foWin(t){S.fo={step:"pp",win:t}}
-function foMessage(){const f=S.fo;if(f.step==="buzz")return"Face-off: read the question. Who buzzed in first?";
-if(f.step==="pp")return`${nm(f.win)} won the face-off! Play or pass?`;
-const t=nm(f.turn);if(f.n===0)return`${t}, what's your answer? Tap it on the list, or “Not on the board.”`;
-if(f.n===1)return f.a1<0?`${nm(f.first)} missed. ${t}: any answer on the board wins the face-off.`:`${nm(f.first)} said “${cur().a[f.a1][0]}” (#${f.a1+1}). ${t}, can you beat it?`;
-return`Neither was on the board. ${t}, your turn: any answer on the board wins.`}
+function foMessage(){const f=S.fo;if(f.step==="pp")return`${nm(f.win)} won the face-off! Play or pass?`;
+return"Face-off: read the question and let them answer. Tap any answer that's on the board, then tap the team that won."}
 function foRender(){const on=foOn();$("hfo").hidden=!on;$("bX").hidden=$("hx").hidden=on;if(!on)return;const f=S.fo,b=$("fob");
 const btn=(id,cls,txt)=>`<button class="btn big ${cls}" data-fo="${id}" type="button">${esc(txt)}</button>`;
-if(f.step==="buzz"){$("fot").textContent="Face-off";$("fos").textContent="Read the question. Which team buzzed in first?";b.innerHTML=btn("b0","gold",nm(0))+btn("b1","gold",nm(1))}
-else if(f.step==="pp"){$("fot").textContent=`${nm(f.win)} won the face-off`;$("fos").textContent=`Do they want to play this question, or pass it to ${nm(1-f.win)}?`;b.innerHTML=btn("play","gold","Play")+btn("pass","","Pass")}
-else{$("fot").textContent=`${nm(f.turn)} is answering`;$("fos").textContent="Tap their answer in the list above. If it isn't there:";b.innerHTML=btn("miss","red full","Not on the board (X)")}}
+if(f.step==="pp"){$("fot").textContent=`${nm(f.win)} won the face-off`;$("fos").textContent=`Do they want to play this question, or pass it to ${nm(1-f.win)}?`;b.innerHTML=btn("play","gold","Play")+btn("pass","","Pass")}
+else{$("fot").textContent="Face-off";$("fos").textContent="Tap their answers in the list above as they give them. Then tap who won:";b.innerHTML=btn("w0","gold",`${nm(0)} won`)+btn("w1","gold",`${nm(1)} won`)+btn("miss","red full","Not on the board (X)")}}
 function foClick(id){const f=S.fo;if(!foOn())return;
-if(id==="b0"||id==="b1"){const t=+id[1];change(()=>{S.fo={step:"ans",first:t,turn:t,n:0,a1:null}},`${nm(t)} buzzed in first`)}
-else if(id==="miss"&&f.step==="ans")change(()=>foAnswer(-1),`${nm(f.turn)}: not on the board`);
+if(id==="w0"||id==="w1"){const t=+id[1];change(()=>{S.fo={step:"pp",win:t}},`${nm(t)} won the face-off`)}
+else if(id==="miss")change(()=>{S.xn=1;S.xseq++},"face-off answer not on the board");
 else if(id==="play"||id==="pass"){const t=id==="play"?f.win:1-f.win;change(()=>{S.control=t;S.fo=null},`${nm(f.win)} chose to ${id}`)}}
 function strike(){if(S.awarded||S.over)return;const c=S.control,miss=S.strikes>=3&&c!=null;change(()=>{if(S.strikes<3){S.strikes++;S.xn=S.strikes}else S.xn=1;S.xseq++;if(miss)awardIn(c)},miss?`steal missed: ${S.bank*S.mult} points to ${nm(c)}`:"wrong answer (X)")}
 function awardIn(t){const p=S.bank*S.mult;S.teams[t].score+=p;S.awarded=true;S.aseq++;S.lastAward={t,p}}
@@ -562,13 +552,13 @@ function newGame(){const names=S.teams.map(t=>t.name),played=S.played.slice(),qi
 function next(){if(S.over){change(newGame,"start the next game");return}const end=S.round>=ROUNDS&&!tied();
 change(()=>{if(!S.played.includes(S.qi))S.played.push(S.qi);const j=end?-1:nextQ();if(j<0){S.over=true;return}S.qi=j;S.round++;roundReset()},end?"finish the game":"next question")}
 function hostStart(d){S=d&&d.teams&&d.qs?d:null;if(!S){try{const t=localStorage.getItem(SKEY);if(t){const v=JSON.parse(t);if(v&&v.teams&&v.qs)S=v}}catch(e){}}if(S&&S.qv!==QV&&!savedQs()){const names=S.teams.map(t=>t.name);S=fresh();S.teams.forEach((t,i)=>t.name=names[i]);roundReset()}if(!S){S=fresh();roundReset()}
-S.showQ=S.showQ!==false;S.xseq=S.xseq|0;S.aseq=S.aseq|0;S.gid=S.gid||"g";S.lr=S.lr||null;if(S.fo===undefined)S.fo=S.control==null&&!S.awarded?{step:"buzz"}:null;
+S.showQ=S.showQ!==false;S.xseq=S.xseq|0;S.aseq=S.aseq|0;S.gid=S.gid||"g";S.lr=S.lr||null;if(S.fo===undefined)S.fo=S.control==null&&!S.awarded?{step:"open"}:null;
 window.claude?.hot?.snapshot?.(()=>S);
 $("alist").addEventListener("click",e=>{const b=e.target.closest(".arow");if(b)reveal(+b.dataset.i)});
 $("bX").onclick=strike;$("bA0").onclick=()=>award(0);$("bA1").onclick=()=>award(1);$("bAll").onclick=revealAll;$("bNext").onclick=next;
 $("bUndo").onclick=undo;$("fob").onclick=e=>{const b=e.target.closest("[data-fo]");if(b)foClick(b.dataset.fo)};
 lrSetup();
-document.querySelectorAll("[data-ctl]").forEach(b=>b.onclick=()=>{const t=+b.dataset.ctl;change(()=>{S.control=S.control===t?null:t;S.fo=S.control==null?{step:"buzz"}:null},S.control===t?`${nm(t)} not playing`:`${nm(t)} playing`)});
+document.querySelectorAll("[data-ctl]").forEach(b=>b.onclick=()=>{const t=+b.dataset.ctl;change(()=>{S.control=S.control===t?null:t;S.fo=S.control==null?{step:"open"}:null},S.control===t?`${nm(t)} not playing`:`${nm(t)} playing`)});
 for(let i=0;i<2;i++){let tmr=0;$("hn"+i).addEventListener("input",e=>{S.teams[i].name=e.target.value;persist();hRender();clearTimeout(tmr);tmr=setTimeout(()=>{seq++;broadcast()},250)})}
 $("hmult").onclick=e=>{const b=e.target.closest("button");if(b)change(()=>{S.mult=+b.dataset.m},"points multiplier")};
 $("bShowQ").onclick=()=>change(()=>{S.showQ=!S.showQ},"question shown on TV");
@@ -683,7 +673,7 @@ function openHostPeer(){const p=new Peer(peerOpts());hPeer=p;
 p.on("open",()=>dial());
 p.on("disconnected",()=>setTimeout(()=>{if(!p.destroyed&&p.disconnected)try{p.reconnect()}catch(e){}},2000));
 p.on("error",e=>{if(e.type==="peer-unavailable"){pErr=`No TV found with code ${hCode}. Check the code on the TV. Still trying…`;conn()}else if(NETERR.includes(e.type)){pErr="Connection trouble. Still trying…";conn();setTimeout(()=>{if(hPeer===p&&p.destroyed)openHostPeer()},4000)}})}
-function dial(){if(!hPeer||!hPeer.open||hCode.length!==4){conn();return}try{pc&&pc.close()}catch(e){}dialAt=Date.now();const c=hPeer.connect(PFX+hCode.toLowerCase(),{reliable:true});pc=c;pcOpen=false;conn();
+function dial(){if(!hPeer||!hPeer.open||hCode.length!==4){conn();return}try{pc&&pc.close()}catch(e){}dialAt=Date.now();const c=hPeer.connect(PFX+hCode.toLowerCase(),{reliable:true,serialization:"json"});pc=c;pcOpen=false;conn();
 c.on("open",()=>{if(pc!==c)return;pcOpen=true;pErr="";lsSet("cf-host-code",hCode);conn();broadcast()});
 c.on("data",d=>{if(d&&d.hello==="tv")broadcast()});
 const down=()=>{if(pc===c&&pcOpen){pcOpen=false;dialAt=0;conn()}};c.on("close",down);c.on("error",down)}

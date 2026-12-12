@@ -13,7 +13,7 @@ One-time setup: in this repository on GitHub, go to **Settings → Pages**. Unde
 1. **On the TV:** open that link on the computer connected to the TV, choose **This is the TV**, and click **Start the board** to turn on sound and go full screen. The TV shows a 4-letter **game code** and a QR code.
 2. **On the host's phone:** scan the QR code with the phone's camera. Or open the same link, choose **This is the host's phone**, and type the game code. The top bar turns green and says **TV … connected**.
 
-The phone connects to the TV directly through the free [PeerJS](https://peerjs.com) service. Both devices need internet, but they don't need to be on the same Wi-Fi. The TV keeps its game code if the page is reloaded, and the phone reconnects on its own. The code also stays in the corner of the board in case you need to reconnect a phone mid-game.
+The phone connects to the TV directly through the free [PeerJS](https://peerjs.com) service. Both devices need internet, but they don't need to be on the same Wi-Fi. It's quickest when the phone and the TV computer are on the **same Wi-Fi**: then they talk to each other directly instead of through a relay server. The TV keeps its game code if the page is reloaded, and the phone reconnects on its own. The code also stays in the corner of the board in case you need to reconnect a phone mid-game.
 
 ### Option B: the Claude link
 Open the game's Claude artifact link on both screens and choose **This is the TV** or **This is the host's phone**. Both screens need to be signed in to Claude with the game owner's account. No code is needed.
@@ -22,11 +22,9 @@ Open the game's Claude artifact link on both screens and choose **This is the TV
 
 ## How to play (host)
 1. Type each group's name in the **Teams** section.
-2. **Face-off:** read the question. The players use your own buzzers, then the phone walks you through the rest:
-   - Tap the group that **buzzed in first**, then tap their answer in the list, or **Not on the board** (a single X shows on the TV but doesn't count as a strike).
-   - If it's the #1 answer, they win the face-off right away. Otherwise the other group answers, and the higher-ranked answer wins.
-   - If both miss, the groups take turns until one gets an answer on the board.
-   - The winner chooses **Play** or **Pass**, and the phone sets the playing group. Answers found in the face-off count toward the bank.
+2. **Face-off:** read the question and let the two players answer, using your own buzzers. The phone guides you through it:
+   - Each time a player gives an answer that's on the board, tap it in the list. It flips open on the TV and the points go into the bank. If an answer isn't on the board, tap **Not on the board (X)**: a single X shows on the TV, but it doesn't count as a strike.
+   - When you've decided who won the face-off, tap **[team] won**. The phone asks whether that team wants to **Play** or **Pass**, and then sets the playing team.
    - You can always tap **Playing** under **Teams** to set it by hand.
 3. When a group gives an answer on the board, tap it in the list. It flips open on the TV and the points go into the bank.
 4. For a wrong answer, tap **Wrong answer (X)**. A big X shows on the TV. After three, the other group gets one guess to steal. If their answer is on the board, tap it and they take the bank. If not, tap **Steal missed (X)** and the playing group keeps it.
