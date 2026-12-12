@@ -8,7 +8,7 @@ The game uses two screens. The TV shows only the game board, and the host runs e
 ### Option A: GitHub Pages (no Claude needed)
 One-time setup: in this repository on GitHub, go to **Settings → Pages**. Under **Build and deployment**, set **Source** to **Deploy from a branch**, pick **main** and **/ (root)**, and click **Save**. After a minute or two the game is live at:
 
-**https://kyle-b-frazier.github.io/family-fued---christmas-party/**
+**https://kyle-b-frazier.github.io/Family-Fued---Christmas-Party/**
 
 1. **On the TV:** open that link on the computer connected to the TV, choose **This is the TV**, and click **Start the board** to turn on sound and go full screen. The TV shows a 4-letter **game code** and a QR code.
 2. **On the host's phone:** scan the QR code with the phone's camera. Or open the same link, choose **This is the host's phone**, and type the game code. The top bar turns green and says **TV … connected**.
@@ -29,19 +29,20 @@ Open the game's Claude artifact link on both screens and choose **This is the TV
    - The winner chooses **Play** or **Pass**, and the phone sets the playing group. Answers found in the face-off count toward the bank.
    - You can always tap **Playing** under **Teams** to set it by hand.
 3. When a group gives an answer on the board, tap it in the list. It flips open on the TV and the points go into the bank.
-4. For a wrong answer, tap **Wrong answer (X)**. A big X shows on the TV. After three, the other group gets one guess to steal. If they get it right, award the bank to them. If they miss, tap **Steal missed (X)** and award it to the playing group.
-5. Tap **Award to …**, then **Reveal the rest** if you like: it opens the remaining answers one at a time, a couple of seconds apart, so the room can shout guesses (tap **Stop revealing** to pause). Then tap **Next question**. The TV shows a "Round 2" screen.
-6. Rounds 4–5 are double points and round 6 on is triple. You can change that under **Game settings**.
+4. For a wrong answer, tap **Wrong answer (X)**. A big X shows on the TV. After three, the other group gets one guess to steal. If their answer is on the board, tap it and they take the bank. If not, tap **Steal missed (X)** and the playing group keeps it.
+5. The phone gives out the points by itself: to the playing group when they clear the board or the steal misses, and to the other group when the steal hits. (Under **Game settings** you can still award the bank by hand.)
+6. Tap **Reveal the rest** if you like: it opens the remaining answers one at a time, a couple of seconds apart, so the room can shout guesses (tap **Stop revealing** to pause). Then tap **Next question**. The TV shows the next round's screen.
+7. A game is **4 rounds**: rounds 1–2 are face value, round 3 is double and round 4 (the final round) is triple. If it's tied after round 4, there's a triple-point tiebreaker. After the last round, tap **Finish the game** to show the winner on the TV, then play the lightning round. **Start the next game** resets the scores and goes on with new questions. You can change the points under **Game settings**.
 
 The **undo arrow** in the top-right corner of the phone takes back the last thing you did, and the message under the answers says what was undone, such as "Undid: revealed “Gingerbread”." Tap it again to go back further. Under **Game settings** you can also hide the question from the TV, jump to any question, edit questions, or start a new game (tap twice).
 
 ### Lightning round
 
-When the main game ends (or whenever you like), tap **Start the lightning round** on the phone. One team sends up two players; the leading team is picked by default, and you can switch it.
+When the main game ends, tap **Start the lightning round** on the phone. One team sends up two players; the leading team is picked by default, and you can switch it.
 
-1. Send Player 2 out of the room. Tap **Start timer** (20 seconds), read the 5 questions fast, and tap the answer Player 1 gives on each card. Tap **Not on the board** for a miss. Nothing shows on the TV yet.
+1. Send Player 2 out of the room. Tap **Start timer** (30 seconds), read the 5 questions fast, and tap the answer Player 1 gives on each card. Tap **Not on the board** for a miss. Nothing shows on the TV yet.
 2. Tap **Reveal Player 1's answers**. They open on the TV one at a time with a ding for each hit and a buzzer for a miss.
-3. Switch to **Player 2** and bring them back in. Player 1's answers get covered on the TV. Player 2 gets 25 seconds. If they repeat one of Player 1's answers, tap it: the TV buzzes and they try again.
+3. Switch to **Player 2** and bring them back in. Player 1's answers get covered on the TV. Player 2 gets 37 seconds. If they repeat one of Player 1's answers, tap it: the TV buzzes and they try again.
 4. Tap **Reveal Player 2's answers**, then **Show the final result**. Reaching 200 points between them wins.
 
 Undo works here too. **Back to the main game** returns to the regular board.
