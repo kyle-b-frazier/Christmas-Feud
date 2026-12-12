@@ -42,11 +42,11 @@ When the main game ends (or whenever you like), tap **Start the lightning round*
 Undo works here too. **Back to the main game** returns to the regular board.
 
 ## Questions
-There are 52 built-in questions: 27 about Christmas and 25 that aren't, alternating so the game switches back and forth. They all have answers you can guess and argue about: the most-hated Christmas song, when the tree comes down, America's favorite finger, the worst deadly sin, the one utensil you'd keep for life. Yes/no and "how much do you agree" questions were left out because they don't play well. Every answer and point value comes from a real, published US poll:
+There are 47 built-in questions: 27 about Christmas and 20 that aren't, alternating so the game switches back and forth. They all have answers you can guess and argue about: the most-hated Christmas song, when the tree comes down, the one utensil you'd keep for life, the food you can't stand. Yes/no and "how much do you agree" questions were left out because they don't play well. Every answer and point value comes from a real, published US poll:
 - **YouGov** (2017–2025): what makes a Christmas movie, favorite and most disliked Christmas songs, favorite Christmas movie, movies people have seen, favorite holiday drink, Christmas trees (when they go up and come down, toppers), when presents get opened, Christmas music on the radio, gifts wanted, holiday party etiquette, gift etiquette, the holiday meal, unwanted gifts, New Year's resolutions, favorite day of the year
-- **YouGov** (2018–2026), the non-Christmas questions: favorite finger, pizza topping, the worst deadly sin, the one utensil you'd keep, irritating sounds, ice cream, email sign-offs, least favorite chore, foods people can't stand, dinosaurs, what's hardest to give up for 40 days, potatoes, least favorite day and month, Sesame Street characters, cake, superstitions, the best decade for music, hot dog toppings, boxed chocolates, Girl Scout cookies, favorite state, Thanksgiving pie, favorite season
+- **YouGov** (2018–2026), the non-Christmas questions: pizza topping, the one utensil you'd keep, irritating sounds, ice cream, email sign-offs, least favorite chore, foods people can't stand, dinosaurs, potatoes, least favorite day and month, Sesame Street characters, cake, the best decade for music, hot dog toppings, boxed chocolates, Girl Scout cookies, favorite state, Thanksgiving pie, favorite season
 - **Monmouth University Poll** (2017, 2022 and 2023): favorite Christmas cookie, favorite carol, favorite animated TV special
-- **Pew Research Center** (2013 and 2017): what people look forward to and like least, family traditions growing up, what makes life feel meaningful
+- **Pew Research Center** (2013): what people look forward to and like least, family traditions growing up
 - **Lifeway Research** (2023): church Christmas events churchgoers enjoy, churches' highest-attendance day
 - **American Psychological Association / Harris Poll** (November 2023): holiday stress
 
@@ -56,4 +56,4 @@ Click **Edit questions** to change them. Put each question on its own line, then
 
 ## Credits
 
-The wrong-answer buzzer is "buzzer.wav" by guitarguy1985 on Freesound (https://freesound.org/s/54047/), released into the public domain under CC0. The other sounds are made in the browser.
+The wrong-answer buzzer is "buzzer.wav" by guitarguy1985 (https://freesound.org/s/54047/) and the answer-reveal chime is "chime.wav" by hypocore (https://freesound.org/s/164088/), both on Freesound and released into the public domain under CC0. The other sounds are made in the browser.
