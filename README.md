@@ -22,13 +22,18 @@ Open the game's Claude artifact link on both screens and choose **This is the TV
 
 ## How to play (host)
 1. Type each group's name in the **Teams** section.
-2. **Face-off:** read the question. One player from each group answers, and the better answer wins. Tap **Playing** for that group.
+2. **Face-off:** read the question. The players use your own buzzers, then the phone walks you through the rest:
+   - Tap the group that **buzzed in first**, then tap their answer in the list, or **Not on the board** (a single X shows on the TV but doesn't count as a strike).
+   - If it's the #1 answer, they win the face-off right away. Otherwise the other group answers, and the higher-ranked answer wins.
+   - If both miss, the groups take turns until one gets an answer on the board.
+   - The winner chooses **Play** or **Pass**, and the phone sets the playing group. Answers found in the face-off count toward the bank.
+   - You can always tap **Playing** under **Teams** to set it by hand.
 3. When a group gives an answer on the board, tap it in the list. It flips open on the TV and the points go into the bank.
 4. For a wrong answer, tap **Wrong answer (X)**. A big X shows on the TV. After three, the other group gets one guess to steal. If they get it right, award the bank to them. If they miss, tap **Steal missed (X)** and award it to the playing group.
 5. Tap **Award to …**, then **Reveal the rest** if you like: it opens the remaining answers one at a time, a couple of seconds apart, so the room can shout guesses (tap **Stop revealing** to pause). Then tap **Next question**. The TV shows a "Round 2" screen.
 6. Rounds 4–5 are double points and round 6 on is triple. You can change that under **Game settings**.
 
-The **Undo** button under the answers takes back the last thing you did and says what that was, such as "Undo: revealed “Gingerbread”". Tap it again to go back further. Under **Game settings** you can also hide the question from the TV, jump to any question, edit questions, or start a new game (tap twice).
+The **undo arrow** in the top-right corner of the phone takes back the last thing you did, and the message under the answers says what was undone, such as "Undid: revealed “Gingerbread”." Tap it again to go back further. Under **Game settings** you can also hide the question from the TV, jump to any question, edit questions, or start a new game (tap twice).
 
 ### Lightning round
 
