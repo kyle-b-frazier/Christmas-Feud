@@ -172,6 +172,7 @@ button{cursor:pointer}
 .hstat b{font:400 26px/1 "Lilita One",Nunito,sans-serif;color:var(--gold)}
 .hstat span{font-size:14px;color:var(--soft)}
 .sec{margin-top:14px;background:var(--panel);border-radius:18px;padding:14px}
+.alist.locked .arow:not(.on){opacity:.4}.sec.fo.nudge{animation:nudge .5s}@keyframes nudge{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 .htitle{border:2px solid var(--gold);text-align:center}.htitle p{margin:0 0 12px;color:var(--soft);font-weight:700}
 .sec h2{font:400 23px/1.15 "Lilita One",Nunito,sans-serif;margin:0 0 4px}
 .sec h3{font:800 15px/1.3 Nunito,sans-serif;color:var(--soft);margin:0 0 8px}
@@ -575,7 +576,7 @@ function hRender(){const q=cur();
 $("hround").textContent=S.lr?"Lightning round":S.over?"Game over":(S.round>ROUNDS?"Tiebreaker":`Round ${S.round} of ${ROUNDS}`)+(S.mult>1?` ×${S.mult}`:"");$("hbank").textContent=S.lr?lrTotal():S.awarded?0:S.bank*S.mult;
 ["hmain","hctl","hteams","hset"].forEach(id=>$(id).hidden=!!S.lr);$("hlr").hidden=$("hlr2").hidden=!S.lr;if(S.lr)lrRender();
 $("hqn").textContent=`Question ${S.qi+1} of ${S.qs.length}`+(S.played.includes(S.qi)?", already played":"");$("hq").textContent=q.q;
-$("alist").innerHTML=q.a.map((a,i)=>`<button class="arow${S.rev.includes(i)?" on":""}" data-i="${i}" type="button"><span class="n">${i+1}</span><span class="t">${esc(a[0])}</span><span class="p">${esc(a[1])}</span></button>`).join("");
+$("alist").classList.toggle("locked",foLocked());$("alist").innerHTML=q.a.map((a,i)=>`<button class="arow${S.rev.includes(i)?" on":""}" data-i="${i}" type="button"><span class="n">${i+1}</span><span class="t">${esc(a[0])}</span><span class="p">${esc(a[1])}</span></button>`).join("");
 $("hmsg").textContent=message();
 $("hx").innerHTML=[0,1,2].map(i=>`<span class="sx${i<S.strikes?" on":""}">X</span>`).join("");
 $("bX").textContent=S.strikes>=3?"Steal missed (X)":"Wrong answer (X)";$("bX").disabled=S.awarded||S.over;
@@ -587,22 +588,25 @@ $("hpick").innerHTML=S.qs.map((q,i)=>`<option value="${i}"${i===S.qi?" selected"
 const h=hist[hist.length-1];$("bUndo").disabled=!h;{const u=h?`Undo: ${h.l}`:"Nothing to undo";$("bUndo").title=u;$("bUndo").setAttribute("aria-label",u)}foRender();
 $("bNext").textContent=S.over?"Start the next game":S.round>=ROUNDS&&!tied()?"Finish the game":"Next question";$("bLR").classList.toggle("gold",!!S.over);
 $("bAll").textContent=seqT&&!S.lr?"Stop revealing":"Reveal the rest";$("bAll").disabled=!seqT&&S.rev.length===q.a.length;conn()}
-function reveal(i){const a=cur().a;if(i<0||i>=a.length||S.rev.includes(i))return;const fo=foOn(),c=S.control,live=!fo&&c!=null&&!S.awarded&&!S.over,steal=live&&S.strikes>=3,clear=live&&!steal&&S.rev.length+1===a.length;
+function reveal(i){const a=cur().a;if(i<0||i>=a.length||S.rev.includes(i))return;if(foLocked()){undoMsg=S.fo.step==="pp"?`Tap Play or Pass for ${nm(S.fo.win)} first.`:"Both face-off answers are in. Tap who won the face-off first.";hRender();foNudge();return}const fo=foOn(),c=S.control,live=!fo&&c!=null&&!S.awarded&&!S.over,steal=live&&S.strikes>=3,clear=live&&!steal&&S.rev.length+1===a.length;
 const pts=(S.bank+(+a[i][1]||0))*S.mult;
-change(()=>{S.rev.push(i);if(!S.awarded)S.bank+=+a[i][1]||0;if(steal)awardIn(1-c);else if(clear)awardIn(c)},
+change(()=>{S.rev.push(i);if(fo)S.fo.n=(S.fo.n|0)+1;if(!S.awarded)S.bank+=+a[i][1]||0;if(steal)awardIn(1-c);else if(clear)awardIn(c)},
 fo?`face-off: “${a[i][0]}”`:steal?`${nm(1-c)} stole ${pts} points with “${a[i][0]}”`:clear?`board cleared: ${pts} points to ${nm(c)}`:`revealed “${a[i][0]}”`)}
 /* face-off: the host lets both players answer, taps any answer that's on the board (or "Not on the board" for a single X that
    isn't a strike), then taps the team that won the face-off. The winner plays or passes. */
 const foOn=()=>!S.lr&&!S.over&&!S.awarded&&S.control==null&&!!S.fo;
+/* only two face-off answers (one per player); after that the host must pick the winner before the board opens up */
+const foLocked=()=>foOn()&&(S.fo.step==="pp"||(S.fo.n|0)>=2);
+function foNudge(){const h=$("hfo");h.classList.remove("nudge");void h.offsetWidth;h.classList.add("nudge");try{h.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}}
 function foMessage(){const f=S.fo;if(f.step==="pp")return`${nm(f.win)} won the face-off! Play or pass?`;
-return"Face-off: read the question and let them answer. Tap any answer that's on the board, then tap the team that won."}
+const n=f.n|0;return n>=2?"Both face-off answers are in. Tap the team that won the face-off.":n===1?"One face-off answer in. Let the other player answer, then tap who won.":"Face-off: read the question and let both players answer. Tap each answer that's on the board (or Not on the board), then tap the team that won."}
 function foRender(){const on=foOn();$("hfo").hidden=!on;$("bX").hidden=$("hx").hidden=on;if(!on)return;const f=S.fo,b=$("fob");
 const btn=(id,cls,txt)=>`<button class="btn big ${cls}" data-fo="${id}" type="button">${esc(txt)}</button>`;
 if(f.step==="pp"){$("fot").textContent=`${nm(f.win)} won the face-off`;$("fos").textContent=`Do they want to play this question, or pass it to ${nm(1-f.win)}?`;b.innerHTML=btn("play","gold","Play")+btn("pass","","Pass")}
-else{$("fot").textContent="Face-off";$("fos").textContent="Tap their answers in the list above as they give them. Then tap who won:";b.innerHTML=btn("w0","gold",`${nm(0)} won`)+btn("w1","gold",`${nm(1)} won`)+btn("miss","red full","Not on the board (X)")}}
+else{const n=f.n|0;$("fot").textContent=n>=2?"Who won the face-off?":`Face-off: answer ${n+1} of 2`;$("fos").textContent=n>=2?"Both players have answered. Tap the team that won to go on.":"Tap each player's answer in the list above as they give it. Then tap who won:";b.innerHTML=btn("w0","gold",`${nm(0)} won`)+btn("w1","gold",`${nm(1)} won`)+(n>=2?"":btn("miss","red full","Not on the board (X)"))}}
 function foClick(id){const f=S.fo;if(!foOn())return;
 if(id==="w0"||id==="w1"){const t=+id[1];change(()=>{S.fo={step:"pp",win:t}},`${nm(t)} won the face-off`)}
-else if(id==="miss")change(()=>{S.xn=1;S.xseq++},"face-off answer not on the board");
+else if(id==="miss"){if(foLocked())return;change(()=>{S.fo.n=(S.fo.n|0)+1;S.xn=1;S.xseq++},"face-off answer not on the board")}
 else if(id==="play"||id==="pass"){const t=id==="play"?f.win:1-f.win;change(()=>{S.control=t;S.fo=null},`${nm(f.win)} chose to ${id}`)}}
 function strike(){if(S.awarded||S.over)return;const c=S.control,miss=S.strikes>=3&&c!=null;change(()=>{if(S.strikes<3){S.strikes++;S.xn=S.strikes}else S.xn=1;S.xseq++;if(miss)awardIn(c)},miss?`steal missed: ${S.bank*S.mult} points to ${nm(c)}`:"wrong answer (X)")}
 function awardIn(t){const p=S.bank*S.mult;S.teams[t].score+=p;S.awarded=true;S.aseq++;S.lastAward={t,p}}
