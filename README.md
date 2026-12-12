@@ -10,7 +10,7 @@ One-time setup: in this repository on GitHub, go to **Settings → Pages**. Unde
 
 **https://kyle-b-frazier.github.io/Family-Fued---Christmas-Party/**
 
-1. **On the TV:** open that link on the computer connected to the TV, choose **This is the TV**, and click **Start the show ♪** to turn on sound and go full screen. The Christmas Feud title screen comes up and the intro jingle plays. The TV shows a 4-letter **game code** and a QR code.
+1. **On the TV:** open that link on the computer connected to the TV, choose **This is the TV**, and click **Start the show ♪** to turn on sound and go full screen. The Christmas Feud title screen comes up with the theme music playing on a loop. The TV shows a 4-letter **game code** and a QR code.
 2. **On the host's phone:** scan the QR code with the phone's camera. Or open the same link, choose **This is the host's phone**, and type the game code. The top bar turns green and says **TV … connected**.
 
 The phone connects to the TV directly through the free [PeerJS](https://peerjs.com) service. Both devices need internet, but they don't need to be on the same Wi-Fi. It's quickest when the phone and the TV computer are on the **same Wi-Fi**: then they talk to each other directly instead of through a relay server. The TV keeps its game code if the page is reloaded, and the phone reconnects on its own. The code also stays in the corner of the board in case you need to reconnect a phone mid-game.
@@ -18,12 +18,12 @@ The phone connects to the TV directly through the free [PeerJS](https://peerjs.c
 ### Option B: the Claude link
 Open the game's Claude artifact link on both screens and choose **This is the TV** or **This is the host's phone**. Both screens need to be signed in to Claude with the game owner's account. No code is needed.
 
-The home page (the link with nothing after it) has a **Play the jingle** button if you want to hear the intro on any device.
+The home page (the link with nothing after it) plays the theme music on a loop too. Browsers only allow sound after a tap, so if it's silent, tap anywhere on the page.
 
 **On either option:** double-click the TV board to leave or re-enter full screen. The phone sees every answer, and the TV only gets an answer when the host reveals it.
 
 ## How to play (host)
-1. Type each group's name in the **Teams** section. To open the night, tap **Play the intro on the TV** in **Game settings**. That button plays a brass-and-sleigh-bells "We Wish You a Merry Christmas" intro on the TV. The intro also plays by itself whenever a new game starts.
+1. A new game opens on the **title screen**: the TV shows the Christmas Feud logo and loops the theme music (a "We Wish You a Merry Christmas" arrangement). Type each group's name in the **Teams** section, and when everyone's ready, tap **Start round 1**. The music stops, and the TV announces the round with a short version of the theme while contestants come up. The short version plays at the start of every round. (**Title screen on TV** in **Game settings** brings the title screen back anytime; tapping anything in the game hides it again.)
 2. **Face-off:** read the question and let the two players answer, using your own buzzers. The phone guides you through it:
    - Each time a player gives an answer that's on the board, tap it in the list. It flips open on the TV and the points go into the bank. If an answer isn't on the board, tap **Not on the board (X)**: a single X shows on the TV, but it doesn't count as a strike.
    - When you've decided who won the face-off, tap **[team] won**. The phone asks whether that team wants to **Play** or **Pass**, and then sets the playing team.
