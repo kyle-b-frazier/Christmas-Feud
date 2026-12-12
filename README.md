@@ -21,7 +21,7 @@ Open the game's Claude artifact link on both screens and choose **This is the TV
 **On either option:** double-click the TV board to leave or re-enter full screen. The phone sees every answer, and the TV only gets an answer when the host reveals it.
 
 ## How to play (host)
-1. Type each group's name in the **Teams** section.
+1. Type each group's name in the **Teams** section. To open the night, tap **Play the intro on the TV** in **Game settings**. That button plays a brass-and-sleigh-bells "We Wish You a Merry Christmas" intro on the TV. The intro also plays by itself whenever a new game starts.
 2. **Face-off:** read the question and let the two players answer, using your own buzzers. The phone guides you through it:
    - Each time a player gives an answer that's on the board, tap it in the list. It flips open on the TV and the points go into the bank. If an answer isn't on the board, tap **Not on the board (X)**: a single X shows on the TV, but it doesn't count as a strike.
    - When you've decided who won the face-off, tap **[team] won**. The phone asks whether that team wants to **Play** or **Pass**, and then sets the playing team.
@@ -60,4 +60,4 @@ Click **Edit questions** to change them. Put each question on its own line, then
 
 ## Credits
 
-The wrong-answer buzzer is "buzzer.wav" by guitarguy1985 (https://freesound.org/s/54047/) and the answer-reveal chime is "chime.wav" by hypocore (https://freesound.org/s/164088/), both on Freesound and released into the public domain under CC0. The other sounds are made in the browser.
+The wrong-answer buzzer is "buzzer.wav" by guitarguy1985 (https://freesound.org/s/54047/) and the answer-reveal chime is "chime.wav" by hypocore (https://freesound.org/s/164088/), both on Freesound and released into the public domain under CC0. The other sounds are made in the browser, including the intro, which is an original arrangement of the public-domain carol "We Wish You a Merry Christmas."
