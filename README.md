@@ -34,20 +34,22 @@ The home page (the link with nothing after it) plays the theme music on a loop t
 4. For a wrong answer, tap **Wrong answer (X)**. A big X shows on the TV. After three, the other group gets one guess to steal. The TV flashes **Steal!** with that group's name, and their box turns red with a **STEAL!** tag. The phone shows a red "STEAL! [team] is going for the steal" bar. If their answer is on the board, tap it and they take the bank. If not, tap **Steal missed (X)** and the playing group keeps it.
 5. The phone gives out the points by itself: to the playing group when they clear the board or the steal misses, and to the other group when the steal hits. (Under **Game settings** you can still award the bank by hand.)
 6. Tap **Reveal the rest** if you like: it opens the remaining answers one at a time, a couple of seconds apart, so the room can shout guesses (tap **Stop revealing** to pause). Then tap **Next question**. The TV shows the next round's screen.
-7. A game is **4 rounds**: rounds 1–2 are face value, round 3 is double and round 4 (the final round) is triple. If it's tied after round 4, there's a triple-point tiebreaker. After the last round, tap **Finish the game** to show the winner on the TV, then play the lightning round. **Start the next game** resets the scores and goes on with new questions. You can change the points under **Game settings**.
+7. A game is **4 rounds**: rounds 1–2 are face value, round 3 is double and round 4 (the final round) is triple. If it's tied after round 4, there's a triple-point tiebreaker. Like the TV show, the game goes straight from the last round into the lightning round: tap **Go to the lightning round**, and the TV announces the winning team and starts the lightning round for them. After the lightning round, **Start the next game** resets the scores and opens a new game on the title screen, with new questions. You can change the points under **Game settings**.
 
 The **undo arrow** in the top-right corner of the phone takes back the last thing you did, and the message under the answers says what was undone, such as "Undid: revealed “Gingerbread”." Tap it again to go back further. Under **Game settings** you can also hide the question from the TV, jump to any question, edit questions, or start a new game (tap twice).
 
 ### Lightning round
 
-When the main game ends, tap **Start the lightning round** on the phone. One team sends up two players; the leading team is picked by default, and you can switch it.
+After round 4, tap **Go to the lightning round** on the phone. The winning team sends up two players. Their team is picked automatically, and you can switch it.
 
 1. Send Player 2 out of the room. Tap **Start timer** (30 seconds), read the 5 questions fast, and tap the answer Player 1 gives on each card. Tap **Not on the board** for a miss. Nothing shows on the TV yet.
 2. Tap **Reveal Player 1's answers**. They open on the TV one at a time with a ding for each hit and a buzzer for a miss.
 3. Switch to **Player 2** and bring them back in. Player 1's answers get covered on the TV. Player 2 gets 37 seconds. If they repeat one of Player 1's answers, tap it: the TV buzzes and they try again.
 4. Tap **Reveal Player 2's answers**, then **Show the final result**. Reaching 200 points between them wins.
 
-Undo works here too. **Back to the main game** returns to the regular board.
+5. Tap **Start the next game** (it turns gold once the result is up). A new game begins on the title screen.
+
+Undo works here too, including after **Start the next game**.
 
 ### How the game saves
 Every tap on the phone is saved on the phone right away, so reloading the page or closing the browser picks up where you left off. The TV is only a display: it shows whatever the phone last sent, and it catches up after a reload. Each saved state is time-stamped, so the TV ignores old states sent by a forgotten tab or a second phone. If the host page is open in two tabs on the same phone, both follow the newest state. A quick double tap on **Next question** counts only once, so the round number can't skip ahead. Use a single phone as host.

@@ -324,7 +324,7 @@ textarea{width:100%;min-height:50vh;font-size:16px;line-height:1.45;background:#
       <button class="btn big mt" id="lrdone" type="button">Show the final result</button>
       <div class="grid2 mt">
         <button class="btn" id="lrnew" type="button">Pick different questions</button>
-        <button class="btn" id="lrexit" type="button">Back to the main game</button>
+        <button class="btn" id="lrexit" type="button">Start the next game</button>
       </div>
     </div>
 
@@ -564,8 +564,8 @@ function broadcast(){const p=payload();try{bc&&bc.postMessage(p)}catch(e){}if(pc
 let undoMsg="";
 function change(fn,label){stopSeq();lrMsg="";undoMsg="";hist.push({s:JSON.stringify(S),l:label||"last step"});if(hist.length>50)hist.shift();S.title=false;fn();bump();persist();hRender();broadcast()}
 function undo(){stopSeq();lrMsg="";const h=hist.pop();if(!h)return;undoMsg=`Undid: ${h.l}.`;const kt=S.lr&&S.lr.t;S=JSON.parse(h.s);if(S.lr&&kt)S.lr.t=kt;bump();persist();hRender();broadcast()}
-function message(){const c=S.control;if(S.lr)return lrMessage();if(undoMsg)return undoMsg;if(S.over){const[a,b]=S.teams;return a.score===b.score?"It's a tie! Tap “Start the lightning round” for the finale.":`${nm(a.score>b.score?0:1)} wins the game! Now tap “Start the lightning round” for the finale. After that, “Start the next game” plays 4 new questions.`}
-if(S.awarded){const w=S.lastAward,got=w?`${nm(w.t)} gets ${w.p} points. `:"";return got+(S.round>=ROUNDS&&!tied()?"That was the last round. Reveal the rest if you like, then tap “Finish the game.”":S.round>=ROUNDS?"It's tied, so there's a tiebreaker round. Reveal the rest if you like, then tap Next question.":"Reveal the rest if you like, then tap Next question.")}
+function message(){const c=S.control;if(S.lr)return lrMessage();if(undoMsg)return undoMsg;if(S.over){const[a,b]=S.teams;return a.score===b.score?"It's a tie! Tap “Start the lightning round” for the finale.":`${nm(a.score>b.score?0:1)} wins the game! Tap “Start the lightning round” for the finale, or “Start the next game” to play 4 new questions.`}
+if(S.awarded){const w=S.lastAward,got=w?`${nm(w.t)} gets ${w.p} points. `:"";return got+(S.round>=ROUNDS&&!tied()?"That was the last round. Reveal the rest if you like, then tap “Go to the lightning round.”":S.round>=ROUNDS?"It's tied, so there's a tiebreaker round. Reveal the rest if you like, then tap Next question.":"Reveal the rest if you like, then tap Next question.")}
 if(S.strikes>=3&&c!=null)return`Three strikes! ${nm(1-c)} gets one guess to steal. If it's on the board, tap it and they take the points. If not, tap “Steal missed (X)” and ${nm(c)} keeps them.`;
 if(c==null&&S.fo)return foMessage();
 if(c==null)return"Tap “Playing” for the team that won the face-off.";
@@ -586,7 +586,7 @@ document.querySelectorAll("#hmult button").forEach(b=>b.classList.toggle("on",+b
 $("bShowQ").textContent=S.showQ?"Question shown on TV: on":"Question shown on TV: off";$("bShowQ").classList.toggle("on",S.showQ);
 $("hpick").innerHTML=S.qs.map((q,i)=>`<option value="${i}"${i===S.qi?" selected":""}>${S.played.includes(i)?"Played: ":""}${i+1}. ${esc(q.q)}</option>`).join("");
 const h=hist[hist.length-1];$("bUndo").disabled=!h;{const u=h?`Undo: ${h.l}`:"Nothing to undo";$("bUndo").title=u;$("bUndo").setAttribute("aria-label",u)}foRender();
-$("bNext").textContent=S.over?"Start the next game":S.round>=ROUNDS&&!tied()?"Finish the game":"Next question";$("bLR").classList.toggle("gold",!!S.over);
+$("bNext").textContent=S.over?"Start the next game":S.round>=ROUNDS&&!tied()?"Go to the lightning round":"Next question";$("bLR").classList.toggle("gold",!!S.over);$("bLR").hidden=!S.over;
 $("bAll").textContent=seqT&&!S.lr?"Stop revealing":"Reveal the rest";$("bAll").disabled=!seqT&&S.rev.length===q.a.length;conn()}
 function reveal(i){const a=cur().a;if(i<0||i>=a.length||S.rev.includes(i))return;if(foLocked()){undoMsg=S.fo.step==="pp"?`Tap Play or Pass for ${nm(S.fo.win)} first.`:"Both face-off answers are in. Tap who won the face-off first.";hRender();foNudge();return}const fo=foOn(),c=S.control,live=!fo&&c!=null&&!S.awarded&&!S.over,steal=live&&S.strikes>=3,clear=live&&!steal&&S.rev.length+1===a.length;
 const pts=(S.bank+(+a[i][1]||0))*S.mult;
@@ -630,7 +630,7 @@ function lrCell(k,i){const L=S.lr,pk=L.picks[k][i],a=pk>=0?S.qs[L.qis[i]].a[pk]:
 function lrTotal(){const L=S.lr;let t=0;for(let k=0;k<2;k++)L.qis.forEach((_,i)=>{if(L.shown[k][i])t+=lrCell(k,i)[1]});return t}
 function lrPayload(){const L=S.lr;return{team:L.team,pl:L.pl,h1:!!L.hide1&&!L.done,c:[0,1].map(k=>L.qis.map((_,i)=>L.shown[k][i]&&!(k===0&&L.hide1&&!L.done)?lrCell(k,i):null)),tot:lrTotal(),goal:LRGOAL,tl:Math.round(lrLeft()*10)/10,tr:!!L.t.end,tseq:L.tseq,dseq:L.dseq,done:L.done}}
 function lrMessage(){if(lrMsg)return lrMsg;const L=S.lr,k=L.pl,tot=lrTotal();
-if(L.done)return tot>=LRGOAL?`${nm(L.team)} reached ${LRGOAL}! The result is on the TV.`:`The result is on the TV: ${tot} points.`;
+if(L.done)return(tot>=LRGOAL?`${nm(L.team)} reached ${LRGOAL}! The result is on the TV.`:`The result is on the TV: ${tot} points.`)+" Tap “Start the next game” when you're ready.";
 if(L.shown[k].every(Boolean))return k===0?`${tot} points so far. Switch to Player 2 and bring them back in. Player 1's answers get hidden on the TV.`:`${tot} points in all. Tap “Show the final result.”`;
 if(L.shown[k].some(Boolean))return`Revealing Player ${k+1}'s answers…`;
 if(L.picks[k].every(x=>x!=null))return`All answered. Tap “Reveal Player ${k+1}'s answers.”`;
@@ -646,7 +646,7 @@ return`<div class="lrq${i===now?" now":""}"><h3>${i+1}. ${esc(t.charAt(0).toUppe
 const run=!!seqT;$("lrrev").textContent=run?"Stop revealing":`Reveal Player ${k+1}'s answers`;$("lrrev").disabled=!run&&L.shown[k].every(Boolean);
 $("lrhide").hidden=k!==1||!L.shown[0].some(Boolean);$("lrhide").textContent=L.hide1?"Player 1's answers on the TV: hidden":"Player 1's answers on the TV: shown";$("lrhide").classList.toggle("on",!L.hide1);
 $("lrdone").textContent=L.done?"Hide the final result":"Show the final result";$("lrdone").classList.toggle("gold",!L.done&&L.shown[1].every(Boolean));
-$("lrnew").disabled=L.picks.some(p=>p.some(x=>x!=null))}
+$("lrnew").disabled=L.picks.some(p=>p.some(x=>x!=null));$("lrexit").classList.toggle("gold",L.done)}
 function lrClock(){const L=S.lr,l=lrLeft(),full=LRSEC[L.pl],el=$("lrtime");el.textContent=Math.ceil(l-1e-6);el.classList.toggle("low",l<=5);
 $("lrgo").textContent=L.t.end?"Pause":l<=0?"Restart timer":l<full?"Resume":"Start timer"}
 function lrTimer(cmd){const L=S.lr;if(!L)return;if(cmd==="go"){if(L.t.end)L.t={left:lrLeft(),end:null};else{if(L.t.left<=0)L.t.left=LRSEC[L.pl];L.t.end=Date.now()+L.t.left*1000}}else L.t={left:LRSEC[L.pl],end:null};bump();persist();hRender();broadcast()}
@@ -667,12 +667,12 @@ $("lrrev").onclick=lrRevealAll;
 $("lrhide").onclick=()=>change(()=>{S.lr.hide1=!S.lr.hide1},S.lr.hide1?"show Player 1's answers":"hide Player 1's answers");
 $("lrdone").onclick=()=>change(()=>{S.lr.done=!S.lr.done;if(S.lr.done)S.lr.t={left:lrLeft(),end:null}},S.lr.done?"hide the result":"show the result");
 $("lrnew").onclick=()=>change(()=>{S.lr.qis=lrFresh(S.lr.team).qis},"new lightning questions");
-$("lrexit").onclick=()=>change(()=>{S.lr=null},"leave the lightning round");
+$("lrexit").onclick=()=>change(newGame,"start the next game");
 setInterval(()=>{const L=S.lr;if(!L||!L.t.end)return;if(lrLeft()<=0){L.t={left:0,end:null};L.tseq++;bump();persist();broadcast();hRender()}else lrClock()},200)}
 function nextQ(){const n=S.qs.length;for(let k=1;k<=n;k++){const c=(S.qi+k)%n;if(!S.played.includes(c))return c}return -1}
-function newGame(){names=S.teams.map(t=>t.name),played=S.played.slice(),qi=S.qi,qs=S.qs,sq=S.showQ;if(!played.includes(qi))played.push(qi);S=fresh(qs);S.teams.forEach((t,i)=>t.name=names[i]);S.showQ=sq;S.played=played;S.qi=qi;let j=nextQ();if(j<0){S.played=[];j=0}S.qi=j;roundReset()}
+function newGame(){const names=S.teams.map(t=>t.name),played=S.played.slice(),qi=S.qi,qs=S.qs,sq=S.showQ;if(!played.includes(qi))played.push(qi);if(S.lr)S.lr.qis.forEach(i=>{if(!played.includes(i))played.push(i)});S=fresh(qs);S.teams.forEach((t,i)=>t.name=names[i]);S.showQ=sq;S.played=played;S.qi=qi;let j=nextQ();if(j<0){S.played=[];j=0}S.qi=j;roundReset()}
 let nextAt=0;function next(){if(Date.now()-nextAt<700)return;nextAt=Date.now();if(S.over){change(newGame,"start the next game");return}const end=S.round>=ROUNDS&&!tied();
-change(()=>{if(!S.played.includes(S.qi))S.played.push(S.qi);const j=end?-1:nextQ();if(j<0){S.over=true;return}S.qi=j;S.round++;roundReset()},end?"finish the game":"next question")}
+change(()=>{if(!S.played.includes(S.qi))S.played.push(S.qi);const j=end?-1:nextQ();if(j<0){S.over=true;if(!tied())S.lr=lrFresh(S.teams[0].score>S.teams[1].score?0:1);return}S.qi=j;S.round++;roundReset()},end?"go to the lightning round":"next question")}
 function hostStart(d){S=d&&d.teams&&d.qs?d:null;if(!S){try{const t=localStorage.getItem(SKEY);if(t){const v=JSON.parse(t);if(v&&v.teams&&v.qs)S=v}}catch(e){}}if(S&&S.qv!==QV&&!savedQs()){const names=S.teams.map(t=>t.name);S=fresh();S.teams.forEach((t,i)=>t.name=names[i]);roundReset()}if(!S){S=fresh();roundReset()}
 S.at=Math.max(Date.now(),(S.at||0)+1);S.showQ=S.showQ!==false;S.xseq=S.xseq|0;S.aseq=S.aseq|0;S.title=!!S.title;S.gid=S.gid||"g";S.lr=S.lr||null;if(S.fo===undefined)S.fo=S.control==null&&!S.awarded?{step:"open"}:null;
 window.claude?.hot?.snapshot?.(()=>S);
@@ -720,7 +720,8 @@ function lrBuild(n){$("tlrb").style.gridTemplateRows=`repeat(${Math.max(n,1)},mi
 function lrSet(k,i,x){const el=$(`lc${k}_${i}`);if(!el)return;const a=el.querySelector(".ans"),p=el.querySelector(".pt");if(x){a.textContent=x[0];p.textContent=x[1];el.classList.add("open");el.classList.toggle("zero",!x[1]);fitAns(a)}else{a.textContent="";p.textContent="";el.classList.remove("open","zero")}}
 function lrTick(){if($("tlr").hidden)return;const l=lrEnd?Math.max(0,(lrEnd-performance.now())/1000):lrRest,s=Math.ceil(l-1e-6),el=$("tlrt");if(s!==lrSec){if(lrEnd&&s>0&&s<=5&&lrSec>s)tone(1046,.12,"square",.22);lrSec=s;el.textContent=s}el.classList.toggle("low",s<=5&&(!!lrEnd||s===0))}
 function tvLR(d,p,live){const L=d.lr,P=p&&p.lr;$("tq").hidden=$("tboard").hidden=$("tx").hidden=!!L;$("tlr").hidden=!L;if(!L)return;
-const n=L.c[0].length;if(!P||P.c[0].length!==n){lrBuild(n);if(live){$("ovib").textContent="Lightning round";$("ovis").textContent=`Reach ${L.goal} points`;const o=$("ovi");o.classList.remove("red");o.hidden=false;clearTimeout(introT);introT=setTimeout(()=>o.hidden=true,2600);sBell()}}
+const n=L.c[0].length;if(!P||P.c[0].length!==n){lrBuild(n);if(live){const o=$("ovi"),go=()=>{$("ovib").textContent="Lightning round";$("ovis").textContent=`${d.teams[L.team].name}: reach ${L.goal} points`;o.classList.remove("red");o.hidden=false;clearTimeout(introT);introT=setTimeout(()=>o.hidden=true,3000);sBell()};
+ if(p&&d.over&&!p.over&&d.winner>=0&&d.winner<2){$("ovib").textContent=`${d.teams[d.winner].name} wins!`;$("ovis").textContent="On to the lightning round";o.classList.remove("red");o.hidden=false;clearTimeout(introT);introT=setTimeout(go,3200)}else go()}}
 let ding=0,buzz=0;for(let k=0;k<2;k++)for(let i=0;i<n;i++){const x=L.c[k][i],was=P&&P.c[0].length===n?P.c[k][i]:null;if(x&&(!was||x[0]!==was[0]||x[1]!==was[1])){lrSet(k,i,x);if(!was&&!(k===0&&P&&P.h1&&!L.h1)){if(x[1])ding++;else buzz++}}else if(!x&&was)lrSet(k,i,null);else if(x&&!was)lrSet(k,i,x)}
 if(!P||P.c[0].length!==n)for(let k=0;k<2;k++)for(let i=0;i<n;i++)lrSet(k,i,L.c[k][i]);
 if(live&&P){if(ding)sDing();else if(buzz)sBuzz();if(L.dseq>P.dseq||L.tseq>P.tseq)sBuzz()}
