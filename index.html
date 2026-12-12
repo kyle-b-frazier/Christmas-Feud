@@ -43,13 +43,50 @@ button{cursor:pointer}
 .choice span{color:var(--soft)}
 .choice svg{width:100%;height:110px}
 
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.snow i{position:absolute;top:-24px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),var(--fh,960px))}}
+.logo{position:relative;display:grid;justify-items:center;line-height:1}
+.logo .holly{width:150px;height:88px;margin-bottom:-14px;filter:drop-shadow(0 4px 0 #00000055)}
+.logo .l1{font:400 96px/1 "Lilita One",Nunito,sans-serif;color:var(--gold);letter-spacing:.05em;transform:rotate(-3deg);text-shadow:0 5px 0 #8a5a12}
+.logo .l2{font:400 290px/.9 "Lilita One",Nunito,sans-serif;color:var(--snow);letter-spacing:.06em;background:linear-gradient(180deg,#fff 40%,#f6e6c8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 10px 0 var(--red2)) drop-shadow(0 22px 30px #0009)}
+.logo .ltag{margin-top:18px;font:800 34px/1 Nunito,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.ovw.title .ovwin>h2,.ovw:not(.title) .ovwin>.logo{display:none}
+.ovw.title .logo .l2{font-size:200px}.ovw.title .logo .l1{font-size:72px}.ovw.title .logo .holly{width:120px;height:70px}.ovw.title .logo .ltag{display:none}
+.ovw.title .join{margin-top:26px}.ovw.title p{font-size:30px;margin-top:14px}
+.ovwin{position:relative}
+.ovt{background:radial-gradient(90% 80% at 50% 45%,#1d6b45,var(--bg2))}
+.ovt .logo{animation:pop .8s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.ovw .tvgar,.ovt .tvgar{position:absolute;left:0;top:0;width:1600px;height:56px}
+#pick{position:relative;overflow:hidden}
+#pick .snow{position:fixed;--fh:110vh}
+.pickgar{position:absolute;left:0;top:0;width:100%;height:56px}
+.pickc{position:relative;text-align:center}
+.pickc .logo .holly{width:110px;height:64px;margin-bottom:-8px}
+.pickc .logo .l1{font-size:clamp(34px,7vw,64px)}
+.pickc .logo .l2{font-size:clamp(96px,22vw,190px)}
+.pickc .logo .ltag{font-size:clamp(12px,2.6vw,18px);margin-top:10px}
+.jbtn{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:52px;padding:10px 24px;border-radius:999px;border:3px solid #ffe3a0;background:var(--gold);color:var(--dark);font:400 24px/1 "Lilita One",Nunito,sans-serif;cursor:pointer;box-shadow:0 5px 0 #8a5a12}
+.jbtn svg{width:24px;height:24px;fill:currentColor}
+.jbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #8a5a12}
+.jbtn.on{background:var(--red);color:#fff;border-color:#ff8a95;box-shadow:0 5px 0 var(--red2)}
+.choice{text-align:left}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
 /* TV */
 #tv{position:fixed;inset:0;overflow:hidden;background:#03100a}
 .stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--k,1));background:radial-gradient(120% 90% at 50% 0%,#17603f 0%,var(--bg) 45%,var(--bg2) 100%);overflow:hidden}
 .tvgar{position:absolute;left:0;top:0;width:1600px;height:56px}
 .tvhead{position:absolute;left:60px;right:60px;top:64px;height:196px;display:grid;grid-template-columns:1fr 400px 1fr;gap:36px}
 .tvteam{background:var(--panel);border:5px solid #ffffff1f;border-radius:28px;display:grid;place-items:center;align-content:center;text-align:center;padding:8px 22px;transition:border-color .3s,box-shadow .3s}
-.tvteam.ctrl{border-color:var(--gold);box-shadow:0 0 0 6px #f2c14e40,0 0 50px #f2c14e40}
+.tvteam{position:relative}
+.tvteam.ctrl{border-color:var(--gold);background:#1d6b45;box-shadow:0 0 0 8px #f2c14e66,0 0 70px #f2c14e88}
+.tvteam.steal{border-color:#ff8a95;background:#8a1a28;box-shadow:0 0 0 8px #ff5a6a66,0 0 70px #ff5a6a99;animation:stealp 1.2s ease-in-out infinite}
+.tvteam.steal::before{content:"STEAL!";position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;border:3px solid #fff;font:400 30px/1 "Lilita One",Nunito,sans-serif;letter-spacing:.08em;padding:6px 22px;border-radius:999px;box-shadow:0 4px 0 #00000055}
+@keyframes stealp{50%{box-shadow:0 0 0 14px #ff5a6a88,0 0 100px #ff5a6a}}
+.tvteam.ctrl::before{content:"PLAYING";position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--dark);font:400 30px/1 "Lilita One",Nunito,sans-serif;letter-spacing:.08em;padding:8px 22px;border-radius:999px;box-shadow:0 4px 0 #00000055}
 .tvteam .nm{font:400 46px/1.1 "Lilita One",Nunito,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .tvteam .sc{font:400 104px/1 "Lilita One",Nunito,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
 .tvteam.win{animation:win 1.1s ease-out 2}
@@ -83,6 +120,7 @@ button{cursor:pointer}
 .ovx div{display:flex;gap:40px}
 .ovx span{font:400 360px/1 "Lilita One",Nunito,sans-serif;color:var(--red);-webkit-text-stroke:8px #fff;text-shadow:0 14px 40px #000}
 .ovi{background:#082a1dee}
+.ovi.red{background:#5c0f19ee}.ovi.red b{font-size:220px;text-shadow:0 9px 0 #000a}.ovi.red span{color:var(--snow);font-size:58px}
 .ovi b{display:block;font:400 150px/1 "Lilita One",Nunito,sans-serif;color:var(--snow);text-shadow:0 7px 0 var(--red2)}
 .ovi span{display:block;margin-top:18px;font:400 64px/1 "Lilita One",Nunito,sans-serif;color:var(--gold)}
 .ovw{background:radial-gradient(90% 80% at 50% 40%,#17603f,var(--bg2))}
@@ -122,6 +160,13 @@ button{cursor:pointer}
 #host{min-height:100%;background:var(--bg)}
 .hwrap{max-width:640px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-left)) 40px}
 .hbar{position:sticky;top:0;z-index:5;background:var(--bg2);margin:0 -14px;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #ffffff1a}
+.hbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto}.hstat{justify-self:end;white-space:nowrap}
+@media (max-width:360px){.conn{font-size:12px!important;padding:4px 7px!important}.hstat span:first-child{font-size:13px}}
+.hplay{order:9;grid-column:1/-1;text-align:center;background:var(--gold);color:var(--dark);font-weight:900;border-radius:10px;padding:5px 10px}
+.hplay[hidden]{display:none}
+.hplay.steal{background:var(--red);color:#fff;animation:hsteal 1s ease-in-out infinite}
+@keyframes hsteal{50%{filter:brightness(1.25)}}
+.tm.steal{border-color:#ff8a95;background:#8a1a2866}
 .conn{font-size:14px;font-weight:800;padding:5px 12px;border-radius:999px;background:#ffffff1a}
 .conn.ok{background:#1f7a4d;color:#fff}
 .conn.no{background:var(--red2);color:#fff}
@@ -134,7 +179,7 @@ button{cursor:pointer}
 .small{font-size:14px;color:var(--soft);margin:0}
 .undo{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#ffffff22;border:2px solid #ffffff55;color:var(--ink);margin-left:auto}
 .undo:disabled{opacity:.3;cursor:default}
-@media (max-width:430px){.hbar{flex-wrap:nowrap;gap:6px}.hstat{gap:6px}.hstat span:last-child{display:none}.conn{font-size:13px;padding:5px 9px;white-space:nowrap}}
+@media (max-width:430px){.hbar{gap:6px}.hstat{gap:6px}.hstat span:last-child{display:none}.conn{font-size:13px;padding:5px 9px;white-space:nowrap}}
 .undo:focus-visible{outline:3px solid var(--gold)}
 .fo{border:3px solid var(--gold)}
 .fo .btn{width:100%}
@@ -193,8 +238,12 @@ textarea{width:100%;min-height:50vh;font-size:16px;line-height:1.45;background:#
 <body>
 
 <section id="pick">
+  <div class="snow" id="picksnow" aria-hidden="true"></div>
+  <svg class="pickgar" id="pickgar" viewBox="0 0 1600 56" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
   <div class="pickc">
-    <h1>Christmas Feud</h1>
+    <h1 class="sr">Christmas Feud</h1>
+    <div class="logo"><svg class="holly" viewBox="0 0 120 70" aria-hidden="true"><path d="M58 40C46 22 26 14 4 18c6 6 4 12 10 14-4 4 0 10 6 10-2 6 4 10 10 8 4 6 12 4 14 0 6 2 12-2 14-10z" fill="#2e8b57" stroke="#0d3b2a" stroke-width="3"/><path d="M62 40c12-18 32-26 54-22-6 6-4 12-10 14 4 4 0 10-6 10 2 6-4 10-10 8-4 6-12 4-14 0-6 2-12-2-14-10z" fill="#3aa268" stroke="#0d3b2a" stroke-width="3"/><circle cx="52" cy="46" r="9" fill="#d62839" stroke="#0d3b2a" stroke-width="2.5"/><circle cx="68" cy="46" r="9" fill="#e23b4c" stroke="#0d3b2a" stroke-width="2.5"/><circle cx="60" cy="58" r="9" fill="#c81f31" stroke="#0d3b2a" stroke-width="2.5"/><circle cx="49" cy="43" r="2.5" fill="#fff" opacity=".7"/><circle cx="65" cy="43" r="2.5" fill="#fff" opacity=".7"/></svg><span class="l1">Christmas</span><span class="l2">FEUD</span><span class="ltag">The Christmas party game show</span></div>
+    <button class="jbtn" id="pickj" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Play the jingle</span></button>
     <p>Open this same page on two screens. Choose what this screen is.</p>
     <div class="choices">
       <button class="choice" data-go="tv" type="button">
@@ -225,8 +274,9 @@ textarea{width:100%;min-height:50vh;font-size:16px;line-height:1.45;background:#
     <div class="tvfoot"><div></div><div class="tvx" id="tx"></div><div class="tvcode" id="tcode"></div></div>
     <div class="ov ovx" id="ovx" hidden><div></div></div>
     <div class="ov ovi" id="ovi" hidden><div><b id="ovib">Round 2</b><span id="ovis"></span></div></div>
-    <div class="ov ovw" id="ovw"><div><h2>Christmas Feud</h2><p id="ovwp">Waiting for the host. Open this page on the host's phone and choose “This is the host's phone.”</p><div class="big" id="ovwb" hidden></div><div class="join" id="ovwj" hidden><div class="qr" id="ovwqr"></div><div><div class="lbl">Game code</div><div class="code" id="ovwcode"></div><p class="how" id="ovwhow"></p></div></div></div></div>
-    <div class="ov ovs" id="ovs"><div class="card"><h2>Ready the TV board</h2><p>Click anywhere to turn on sound and go full screen.</p><p>Double-click the board any time to leave or re-enter full screen.</p><span class="go">Start the board</span></div></div>
+    <div class="ov ovw title" id="ovw"><div class="snow" id="ovwsnow" aria-hidden="true"></div><svg class="tvgar" id="ovwgar" viewBox="0 0 1600 56" aria-hidden="true"></svg><div class="ovwin"><div class="logo"><svg class="holly" viewBox="0 0 120 70" aria-hidden="true"><path d="M58 40C46 22 26 14 4 18c6 6 4 12 10 14-4 4 0 10 6 10-2 6 4 10 10 8 4 6 12 4 14 0 6 2 12-2 14-10z" fill="#2e8b57" stroke="#0d3b2a" stroke-width="3"/><path d="M62 40c12-18 32-26 54-22-6 6-4 12-10 14 4 4 0 10-6 10 2 6-4 10-10 8-4 6-12 4-14 0-6 2-12-2-14-10z" fill="#3aa268" stroke="#0d3b2a" stroke-width="3"/><circle cx="52" cy="46" r="9" fill="#d62839" stroke="#0d3b2a" stroke-width="2.5"/><circle cx="68" cy="46" r="9" fill="#e23b4c" stroke="#0d3b2a" stroke-width="2.5"/><circle cx="60" cy="58" r="9" fill="#c81f31" stroke="#0d3b2a" stroke-width="2.5"/><circle cx="49" cy="43" r="2.5" fill="#fff" opacity=".7"/><circle cx="65" cy="43" r="2.5" fill="#fff" opacity=".7"/></svg><span class="l1">Christmas</span><span class="l2">FEUD</span><span class="ltag">The Christmas party game show</span></div><h2>Christmas Feud</h2><p id="ovwp">Waiting for the host. Open this page on the host's phone and choose “This is the host's phone.”</p><div class="big" id="ovwb" hidden></div><div class="join" id="ovwj" hidden><div class="qr" id="ovwqr"></div><div><div class="lbl">Game code</div><div class="code" id="ovwcode"></div><p class="how" id="ovwhow"></p></div></div></div></div></div>
+    <div class="ov ovt" id="ovt" hidden><div class="snow" id="ovtsnow" aria-hidden="true"></div><svg class="tvgar" id="ovtgar" viewBox="0 0 1600 56" aria-hidden="true"></svg><div class="logo"><svg class="holly" viewBox="0 0 120 70" aria-hidden="true"><path d="M58 40C46 22 26 14 4 18c6 6 4 12 10 14-4 4 0 10 6 10-2 6 4 10 10 8 4 6 12 4 14 0 6 2 12-2 14-10z" fill="#2e8b57" stroke="#0d3b2a" stroke-width="3"/><path d="M62 40c12-18 32-26 54-22-6 6-4 12-10 14 4 4 0 10-6 10 2 6-4 10-10 8-4 6-12 4-14 0-6 2-12-2-14-10z" fill="#3aa268" stroke="#0d3b2a" stroke-width="3"/><circle cx="52" cy="46" r="9" fill="#d62839" stroke="#0d3b2a" stroke-width="2.5"/><circle cx="68" cy="46" r="9" fill="#e23b4c" stroke="#0d3b2a" stroke-width="2.5"/><circle cx="60" cy="58" r="9" fill="#c81f31" stroke="#0d3b2a" stroke-width="2.5"/><circle cx="49" cy="43" r="2.5" fill="#fff" opacity=".7"/><circle cx="65" cy="43" r="2.5" fill="#fff" opacity=".7"/></svg><span class="l1">Christmas</span><span class="l2">FEUD</span><span class="ltag">The Christmas party game show</span></div></div>
+    <div class="ov ovs" id="ovs"><div class="card"><h2>Ready the TV board</h2><p>Click anywhere to turn on sound and go full screen.</p><p>Double-click the board any time to leave or re-enter full screen.</p><span class="go">Start the show ♪</span></div></div>
   </div>
 </section>
 
@@ -235,6 +285,7 @@ textarea{width:100%;min-height:50vh;font-size:16px;line-height:1.45;background:#
     <div class="hbar">
       <span class="conn" id="conn">Connecting…</span>
       <div class="hstat"><span id="hround">Round 1</span><b id="hbank">0</b><span>on the board</span></div>
+      <div class="hplay" id="hplay" hidden></div>
       <button class="undo" id="bUndo" type="button" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
 
@@ -481,13 +532,14 @@ function roundReset(){S.rev=[];S.strikes=0;S.bank=0;S.awarded=false;S.control=nu
 const ROUNDS=4;const tied=()=>S.teams[0].score===S.teams[1].score;
 const cur=()=>S.qs[S.qi];
 const nm=i=>S.teams[i].name.trim()||(i?"Right team":"Left team");
+function bump(){seq++;if(S)S.at=Math.max(Date.now(),(S.at||0)+1)}
 function persist(){try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}}
 function payload(){const q=cur();let winner=-1;if(S.over){const[a,b]=S.teams;winner=a.score===b.score?2:a.score>b.score?0:1}
-return{v:1,hid,seq,tb:S.round>ROUNDS,fin:S.round===ROUNDS,lr:S.lr?lrPayload():null,key:`${S.gid}:${S.qi}:${S.round}`,teams:S.teams.map((t,i)=>({name:(t.name.trim()||(i?"Right team":"Left team")).slice(0,28),score:t.score})),q:S.showQ?q.q.slice(0,160):"",a:q.a.map((a,i)=>S.rev.includes(i)?[String(a[0]).slice(0,40),a[1]]:null),strikes:S.strikes,xseq:S.xseq,xn:S.xn,iseq:S.iseq|0,bank:S.awarded?0:S.bank*S.mult,mult:S.mult,round:S.round,control:S.control,aseq:S.aseq,award:S.lastAward,over:S.over,winner}}
+return{v:1,hid,seq,at:S.at||0,st:S.control!=null&&S.strikes>=3&&!S.awarded&&!S.over&&!S.lr,tb:S.round>ROUNDS,fin:S.round===ROUNDS,lr:S.lr?lrPayload():null,key:`${S.gid}:${S.qi}:${S.round}`,teams:S.teams.map((t,i)=>({name:(t.name.trim()||(i?"Right team":"Left team")).slice(0,28),score:t.score})),q:S.showQ?q.q.slice(0,160):"",a:q.a.map((a,i)=>S.rev.includes(i)?[String(a[0]).slice(0,40),a[1]]:null),strikes:S.strikes,xseq:S.xseq,xn:S.xn,iseq:S.iseq|0,bank:S.awarded?0:S.bank*S.mult,mult:S.mult,round:S.round,control:S.control,aseq:S.aseq,award:S.lastAward,over:S.over,winner}}
 function broadcast(){const p=payload();try{bc&&bc.postMessage(p)}catch(e){}if(pc&&pcOpen)try{pc.send(p)}catch(e){}if(room)room.emit("state",p).then(()=>{if(sendErr){sendErr="";conn()}}).catch(e=>{sendErr=e&&e.code==="not_permitted"?"Only the page's owner or an editor can host":"";conn()})}
 let undoMsg="";
-function change(fn,label){stopSeq();lrMsg="";undoMsg="";hist.push({s:JSON.stringify(S),l:label||"last step"});if(hist.length>50)hist.shift();fn();seq++;persist();hRender();broadcast()}
-function undo(){stopSeq();lrMsg="";const h=hist.pop();if(!h)return;undoMsg=`Undid: ${h.l}.`;const kt=S.lr&&S.lr.t,ki=S.iseq|0;S=JSON.parse(h.s);if(S.lr&&kt)S.lr.t=kt;S.iseq=ki;seq++;persist();hRender();broadcast()}
+function change(fn,label){stopSeq();lrMsg="";undoMsg="";hist.push({s:JSON.stringify(S),l:label||"last step"});if(hist.length>50)hist.shift();fn();bump();persist();hRender();broadcast()}
+function undo(){stopSeq();lrMsg="";const h=hist.pop();if(!h)return;undoMsg=`Undid: ${h.l}.`;const kt=S.lr&&S.lr.t,ki=S.iseq|0;S=JSON.parse(h.s);if(S.lr&&kt)S.lr.t=kt;S.iseq=ki;bump();persist();hRender();broadcast()}
 function message(){const c=S.control;if(S.lr)return lrMessage();if(undoMsg)return undoMsg;if(S.over){const[a,b]=S.teams;return a.score===b.score?"It's a tie! Tap “Start the lightning round” for the finale.":`${nm(a.score>b.score?0:1)} wins the game! Now tap “Start the lightning round” for the finale. After that, “Start the next game” plays 4 new questions.`}
 if(S.awarded){const w=S.lastAward,got=w?`${nm(w.t)} gets ${w.p} points. `:"";return got+(S.round>=ROUNDS&&!tied()?"That was the last round. Reveal the rest if you like, then tap “Finish the game.”":S.round>=ROUNDS?"It's tied, so there's a tiebreaker round. Reveal the rest if you like, then tap Next question.":"Reveal the rest if you like, then tap Next question.")}
 if(S.strikes>=3&&c!=null)return`Three strikes! ${nm(1-c)} gets one guess to steal. If it's on the board, tap it and they take the points. If not, tap “Steal missed (X)” and ${nm(c)} keeps them.`;
@@ -496,6 +548,7 @@ if(c==null)return"Tap “Playing” for the team that won the face-off.";
 return`${nm(c)} is playing. ${3-S.strikes} ${3-S.strikes===1?"strike":"strikes"} left.`}
 function conn(){const el=$("conn");let t,c;const on=tvPeers>0||Date.now()-bcTvAt<9000||pcOpen;if(sendErr){t=sendErr;c="no"}else if(on){t=pcOpen?`TV ${hCode} connected`:"TV connected";c="ok"}else if(usePeer&&hCode.length<4){t="Enter the TV's code";c="no"}else if(usePeer&&pErr){t="TV not connected";c="no"}else if(usePeer){t=`Connecting to TV ${hCode}…`;c=""}else if(roomOk===false&&!bc){t="Can't reach the TV from here";c="no"}else{t="Waiting for the TV";c=""}el.textContent=t;el.className="conn "+c;if(usePeer){$("pair").hidden=pcOpen;$("pmsg").textContent=pErr}}
 function hRender(){const q=cur();
+{const pl=!S.lr&&!S.over&&S.control!=null,stl=pl&&S.strikes>=3&&!S.awarded,hp=$("hplay");hp.hidden=!pl;hp.classList.toggle("steal",stl);if(pl)hp.textContent=stl?`STEAL! ${nm(1-S.control)} is going for the steal`:`▶ ${nm(S.control)} is playing`}
 $("hround").textContent=S.lr?"Lightning round":S.over?"Game over":(S.round>ROUNDS?"Tiebreaker":`Round ${S.round} of ${ROUNDS}`)+(S.mult>1?` ×${S.mult}`:"");$("hbank").textContent=S.lr?lrTotal():S.awarded?0:S.bank*S.mult;
 ["hmain","hctl","hteams","hset"].forEach(id=>$(id).hidden=!!S.lr);$("hlr").hidden=$("hlr2").hidden=!S.lr;if(S.lr)lrRender();
 $("hqn").textContent=`Question ${S.qi+1} of ${S.qs.length}`+(S.played.includes(S.qi)?", already played":"");$("hq").textContent=q.q;
@@ -503,7 +556,7 @@ $("alist").innerHTML=q.a.map((a,i)=>`<button class="arow${S.rev.includes(i)?" on
 $("hmsg").textContent=message();
 $("hx").innerHTML=[0,1,2].map(i=>`<span class="sx${i<S.strikes?" on":""}">X</span>`).join("");
 $("bX").textContent=S.strikes>=3?"Steal missed (X)":"Wrong answer (X)";$("bX").disabled=S.awarded||S.over;
-for(let i=0;i<2;i++){const inp=$("hn"+i);if(document.activeElement!==inp)inp.value=S.teams[i].name;$("hs"+i).textContent=S.teams[i].score;$("hm"+i).classList.toggle("ctrl",S.control===i);document.querySelector(`[data-ctl="${i}"]`).classList.toggle("on",S.control===i);$("bA"+i).textContent=`Award to ${nm(i)}`;$("bA"+i).disabled=S.awarded||S.bank===0}
+for(let i=0;i<2;i++){const inp=$("hn"+i);if(document.activeElement!==inp)inp.value=S.teams[i].name;$("hs"+i).textContent=S.teams[i].score;$("hm"+i).classList.toggle("ctrl",S.control===i&&!(S.strikes>=3&&!S.awarded));$("hm"+i).classList.toggle("steal",S.control===1-i&&S.strikes>=3&&!S.awarded&&!S.over);document.querySelector(`[data-ctl="${i}"]`).classList.toggle("on",S.control===i);$("bA"+i).textContent=`Award to ${nm(i)}`;$("bA"+i).disabled=S.awarded||S.bank===0}
 document.querySelectorAll("#hmult button").forEach(b=>b.classList.toggle("on",+b.dataset.m===S.mult));
 $("bShowQ").textContent=S.showQ?"Question shown on TV: on":"Question shown on TV: off";$("bShowQ").classList.toggle("on",S.showQ);
 $("hpick").innerHTML=S.qs.map((q,i)=>`<option value="${i}"${i===S.qi?" selected":""}>${S.played.includes(i)?"Played: ":""}${i+1}. ${esc(q.q)}</option>`).join("");
@@ -534,7 +587,7 @@ function award(t){if(S.awarded||S.bank===0)return;change(()=>awardIn(t),`${S.ban
 const GAP=2500;let seqT=null;
 function stopSeq(){if(seqT){clearTimeout(seqT);seqT=null}}
 function revealAll(){if(seqT){stopSeq();hRender();return}if(S.rev.length===cur().a.length)return;change(()=>{},"reveal the rest");revealStep()}
-function revealStep(){seqT=null;const a=cur().a,i=a.findIndex((_,k)=>!S.rev.includes(k));if(i<0){hRender();return}S.rev.push(i);seq++;persist();
+function revealStep(){seqT=null;const a=cur().a,i=a.findIndex((_,k)=>!S.rev.includes(k));if(i<0){hRender();return}S.rev.push(i);bump();persist();
 if(a.some((_,k)=>!S.rev.includes(k)))seqT=setTimeout(revealStep,GAP);hRender();broadcast()}
 /* ---------------- lightning round (host) ----------------
    Two players from one team answer the same questions against the clock. The host taps the survey answer each player gives;
@@ -568,14 +621,14 @@ $("lrdone").textContent=L.done?"Hide the final result":"Show the final result";$
 $("lrnew").disabled=L.picks.some(p=>p.some(x=>x!=null))}
 function lrClock(){const L=S.lr,l=lrLeft(),full=LRSEC[L.pl],el=$("lrtime");el.textContent=Math.ceil(l-1e-6);el.classList.toggle("low",l<=5);
 $("lrgo").textContent=L.t.end?"Pause":l<=0?"Restart timer":l<full?"Resume":"Start timer"}
-function lrTimer(cmd){const L=S.lr;if(!L)return;if(cmd==="go"){if(L.t.end)L.t={left:lrLeft(),end:null};else{if(L.t.left<=0)L.t.left=LRSEC[L.pl];L.t.end=Date.now()+L.t.left*1000}}else L.t={left:LRSEC[L.pl],end:null};seq++;persist();hRender();broadcast()}
+function lrTimer(cmd){const L=S.lr;if(!L)return;if(cmd==="go"){if(L.t.end)L.t={left:lrLeft(),end:null};else{if(L.t.left<=0)L.t.left=LRSEC[L.pl];L.t.end=Date.now()+L.t.left*1000}}else L.t={left:LRSEC[L.pl],end:null};bump();persist();hRender();broadcast()}
 function lrPick(i,a){const L=S.lr,k=L.pl,q=S.qs[L.qis[i]],lab=a>=0?q.a[a][0]:"Not on the board";
-if(k===1&&a>=0&&L.picks[0][i]===a&&L.picks[1][i]!==a){L.dseq++;seq++;persist();broadcast();hRender();lrMsg=`Duplicate! Player 1 already said “${lab}.” They need another answer.`;$("hmsg").textContent=lrMsg;return}
+if(k===1&&a>=0&&L.picks[0][i]===a&&L.picks[1][i]!==a){L.dseq++;bump();persist();broadcast();hRender();lrMsg=`Duplicate! Player 1 already said “${lab}.” They need another answer.`;$("hmsg").textContent=lrMsg;return}
 const nv=L.picks[k][i]===a?null:a;change(()=>{S.lr.picks[k][i]=nv},nv==null?`cleared Player ${k+1}'s answer ${i+1}`:`Player ${k+1}: “${lab}”`)}
 function lrRevealAll(){if(seqT){stopSeq();hRender();return}const L=S.lr,k=L.pl;if(L.shown[k].every(Boolean))return;if(L.t.end)L.t={left:lrLeft(),end:null};change(()=>{if(k===1)S.lr.hide1=false},`reveal Player ${k+1}'s answers`);lrStep(k)}
-function lrStep(k){seqT=null;const L=S.lr;if(!L)return;const i=L.shown[k].findIndex(x=>!x);if(i<0){hRender();return}L.shown[k][i]=true;seq++;persist();if(L.shown[k].some(x=>!x))seqT=setTimeout(()=>lrStep(k),LRGAP);hRender();broadcast()}
+function lrStep(k){seqT=null;const L=S.lr;if(!L)return;const i=L.shown[k].findIndex(x=>!x);if(i<0){hRender();return}L.shown[k][i]=true;bump();persist();if(L.shown[k].some(x=>!x))seqT=setTimeout(()=>lrStep(k),LRGAP);hRender();broadcast()}
 function lrSetup(){
-$("bIntro").onclick=()=>{S.iseq=(S.iseq|0)+1;seq++;persist();broadcast()};
+$("bIntro").onclick=()=>{S.iseq=(S.iseq|0)+1;bump();persist();broadcast()};
 $("bLR").onclick=()=>change(()=>{const[a,b]=S.teams;S.lr=lrFresh(a.score>=b.score?0:1)},"start lightning round");
 $("lrteam").onclick=e=>{const b=e.target.closest("button");if(b&&+b.dataset.t!==S.lr.team)change(()=>{S.lr.team=+b.dataset.t},`${nm(+b.dataset.t)} plays the lightning round`)};
 $("lrpl").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=+b.dataset.p;if(k!==S.lr.pl)change(()=>{const L=S.lr;L.pl=k;L.t={left:LRSEC[k],end:null};L.hide1=k===1&&L.shown[0].some(Boolean)},`Player ${k+1} answering`)};
@@ -586,20 +639,21 @@ $("lrhide").onclick=()=>change(()=>{S.lr.hide1=!S.lr.hide1},S.lr.hide1?"show Pla
 $("lrdone").onclick=()=>change(()=>{S.lr.done=!S.lr.done;if(S.lr.done)S.lr.t={left:lrLeft(),end:null}},S.lr.done?"hide the result":"show the result");
 $("lrnew").onclick=()=>change(()=>{S.lr.qis=lrFresh(S.lr.team).qis},"new lightning questions");
 $("lrexit").onclick=()=>change(()=>{S.lr=null},"leave the lightning round");
-setInterval(()=>{const L=S.lr;if(!L||!L.t.end)return;if(lrLeft()<=0){L.t={left:0,end:null};L.tseq++;seq++;persist();broadcast();hRender()}else lrClock()},200)}
+setInterval(()=>{const L=S.lr;if(!L||!L.t.end)return;if(lrLeft()<=0){L.t={left:0,end:null};L.tseq++;bump();persist();broadcast();hRender()}else lrClock()},200)}
 function nextQ(){const n=S.qs.length;for(let k=1;k<=n;k++){const c=(S.qi+k)%n;if(!S.played.includes(c))return c}return -1}
 function newGame(){const isq=(S.iseq|0)+1,names=S.teams.map(t=>t.name),played=S.played.slice(),qi=S.qi,qs=S.qs,sq=S.showQ;if(!played.includes(qi))played.push(qi);S=fresh(qs);S.iseq=isq;S.teams.forEach((t,i)=>t.name=names[i]);S.showQ=sq;S.played=played;S.qi=qi;let j=nextQ();if(j<0){S.played=[];j=0}S.qi=j;roundReset()}
-function next(){if(S.over){change(newGame,"start the next game");return}const end=S.round>=ROUNDS&&!tied();
+let nextAt=0;function next(){if(Date.now()-nextAt<700)return;nextAt=Date.now();if(S.over){change(newGame,"start the next game");return}const end=S.round>=ROUNDS&&!tied();
 change(()=>{if(!S.played.includes(S.qi))S.played.push(S.qi);const j=end?-1:nextQ();if(j<0){S.over=true;return}S.qi=j;S.round++;roundReset()},end?"finish the game":"next question")}
 function hostStart(d){S=d&&d.teams&&d.qs?d:null;if(!S){try{const t=localStorage.getItem(SKEY);if(t){const v=JSON.parse(t);if(v&&v.teams&&v.qs)S=v}}catch(e){}}if(S&&S.qv!==QV&&!savedQs()){const names=S.teams.map(t=>t.name);S=fresh();S.teams.forEach((t,i)=>t.name=names[i]);roundReset()}if(!S){S=fresh();roundReset()}
-S.showQ=S.showQ!==false;S.xseq=S.xseq|0;S.aseq=S.aseq|0;S.iseq=S.iseq|0;S.gid=S.gid||"g";S.lr=S.lr||null;if(S.fo===undefined)S.fo=S.control==null&&!S.awarded?{step:"open"}:null;
+S.at=Math.max(Date.now(),(S.at||0)+1);S.showQ=S.showQ!==false;S.xseq=S.xseq|0;S.aseq=S.aseq|0;S.iseq=S.iseq|0;S.gid=S.gid||"g";S.lr=S.lr||null;if(S.fo===undefined)S.fo=S.control==null&&!S.awarded?{step:"open"}:null;
 window.claude?.hot?.snapshot?.(()=>S);
+addEventListener("storage",e=>{if(e.key!==SKEY||!e.newValue)return;try{const v=JSON.parse(e.newValue);if(v&&v.teams&&v.qs&&(v.at||0)>(S.at||0)){stopSeq();S=v;hist=[];undoMsg="";hRender()}}catch(_){}});
 $("alist").addEventListener("click",e=>{const b=e.target.closest(".arow");if(b)reveal(+b.dataset.i)});
 $("bX").onclick=strike;$("bA0").onclick=()=>award(0);$("bA1").onclick=()=>award(1);$("bAll").onclick=revealAll;$("bNext").onclick=next;
 $("bUndo").onclick=undo;$("fob").onclick=e=>{const b=e.target.closest("[data-fo]");if(b)foClick(b.dataset.fo)};
 lrSetup();
 document.querySelectorAll("[data-ctl]").forEach(b=>b.onclick=()=>{const t=+b.dataset.ctl;change(()=>{S.control=S.control===t?null:t;S.fo=S.control==null?{step:"open"}:null},S.control===t?`${nm(t)} not playing`:`${nm(t)} playing`)});
-for(let i=0;i<2;i++){let tmr=0;$("hn"+i).addEventListener("input",e=>{S.teams[i].name=e.target.value;persist();hRender();clearTimeout(tmr);tmr=setTimeout(()=>{seq++;broadcast()},250)})}
+for(let i=0;i<2;i++){let tmr=0;$("hn"+i).addEventListener("input",e=>{S.teams[i].name=e.target.value;persist();hRender();clearTimeout(tmr);tmr=setTimeout(()=>{bump();broadcast()},250)})}
 $("hmult").onclick=e=>{const b=e.target.closest("button");if(b)change(()=>{S.mult=+b.dataset.m},"points multiplier")};
 $("bShowQ").onclick=()=>change(()=>{S.showQ=!S.showQ},"question shown on TV");
 $("hpick").onchange=e=>{const i=+e.target.value;if(i!==S.qi)change(()=>{S.qi=i;S.over=false;roundReset()},"jump to question")};
@@ -625,10 +679,11 @@ $("edSave").onclick=()=>{let qs;try{qs=parse($("edTx").value)}catch(err){$("edEr
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ed").hidden)closeEd()})}
 
 /* ---------------- TV ---------------- */
-let T=null,tvStarted=false,introT=0,xT=0;
+let T=null,tvStarted=false,introT=0,xT=0,stealT=0;
+function flash(big,small,ms,cls){$("ovib").textContent=big;$("ovis").textContent=small;const o=$("ovi");o.classList.toggle("red",!!cls);o.hidden=false;clearTimeout(introT);introT=setTimeout(()=>{o.hidden=true;o.classList.remove("red")},ms)}
 function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);$("stage").style.setProperty("--k",k)}
 function valid(d){return d&&typeof d==="object"&&d.v===1&&Array.isArray(d.teams)&&d.teams.length===2&&Array.isArray(d.a)&&d.a.length<=8&&typeof d.key==="string"}
-function clean(d){return{hid:str(d.hid,20),seq:num(d.seq),key:str(d.key,60),teams:d.teams.map(t=>({name:str(t&&t.name,28),score:num(t&&t.score)})),q:str(d.q,160),a:d.a.map(x=>Array.isArray(x)?[str(x[0],40),num(x[1])]:null),strikes:Math.min(3,Math.max(0,num(d.strikes))),xseq:num(d.xseq),iseq:num(d.iseq),xn:Math.min(3,Math.max(1,num(d.xn))),bank:num(d.bank),mult:Math.min(3,Math.max(1,num(d.mult))),round:Math.max(1,num(d.round)),control:d.control===0||d.control===1?d.control:null,aseq:num(d.aseq),lr:cleanLR(d.lr),award:d.award&&(d.award.t===0||d.award.t===1)?{t:d.award.t,p:num(d.award.p)}:null,over:!!d.over,winner:[0,1,2].includes(d.winner)?d.winner:-1,tb:!!d.tb,fin:!!d.fin}}
+function clean(d){return{hid:str(d.hid,20),seq:num(d.seq),at:Number.isFinite(+d.at)?Math.max(0,Math.round(+d.at)):0,st:!!d.st,key:str(d.key,60),teams:d.teams.map(t=>({name:str(t&&t.name,28),score:num(t&&t.score)})),q:str(d.q,160),a:d.a.map(x=>Array.isArray(x)?[str(x[0],40),num(x[1])]:null),strikes:Math.min(3,Math.max(0,num(d.strikes))),xseq:num(d.xseq),iseq:num(d.iseq),xn:Math.min(3,Math.max(1,num(d.xn))),bank:num(d.bank),mult:Math.min(3,Math.max(1,num(d.mult))),round:Math.max(1,num(d.round)),control:d.control===0||d.control===1?d.control:null,aseq:num(d.aseq),lr:cleanLR(d.lr),award:d.award&&(d.award.t===0||d.award.t===1)?{t:d.award.t,p:num(d.award.p)}:null,over:!!d.over,winner:[0,1,2].includes(d.winner)?d.winner:-1,tb:!!d.tb,fin:!!d.fin}}
 function cleanLR(x){if(!x||typeof x!=="object"||!Array.isArray(x.c)||x.c.length!==2)return null;const c=x.c.map(col=>Array.isArray(col)?col.slice(0,8).map(v=>Array.isArray(v)?[str(v[0],40),num(v[1])]:null):[]);if(c[0].length!==c[1].length)return null;
 return{team:x.team===1?1:0,pl:x.pl===1?1:0,h1:!!x.h1,c,tot:num(x.tot),goal:Math.max(1,num(x.goal)),tl:Math.min(99,Math.max(0,+x.tl||0)),tr:!!x.tr,tseq:num(x.tseq),dseq:num(x.dseq),done:!!x.done}}
 let lrEnd=null,lrRest=0,lrSec=-1;
@@ -636,7 +691,7 @@ function lrBuild(n){$("tlrb").style.gridTemplateRows=`repeat(${Math.max(n,1)},mi
 function lrSet(k,i,x){const el=$(`lc${k}_${i}`);if(!el)return;const a=el.querySelector(".ans"),p=el.querySelector(".pt");if(x){a.textContent=x[0];p.textContent=x[1];el.classList.add("open");el.classList.toggle("zero",!x[1]);fitAns(a)}else{a.textContent="";p.textContent="";el.classList.remove("open","zero")}}
 function lrTick(){if($("tlr").hidden)return;const l=lrEnd?Math.max(0,(lrEnd-performance.now())/1000):lrRest,s=Math.ceil(l-1e-6),el=$("tlrt");if(s!==lrSec){if(lrEnd&&s>0&&s<=5&&lrSec>s)tone(1046,.12,"square",.22);lrSec=s;el.textContent=s}el.classList.toggle("low",s<=5&&(!!lrEnd||s===0))}
 function tvLR(d,p,live){const L=d.lr,P=p&&p.lr;$("tq").hidden=$("tboard").hidden=$("tx").hidden=!!L;$("tlr").hidden=!L;if(!L)return;
-const n=L.c[0].length;if(!P||P.c[0].length!==n){lrBuild(n);if(live){$("ovib").textContent="Lightning round";$("ovis").textContent=`Reach ${L.goal} points`;const o=$("ovi");o.hidden=false;clearTimeout(introT);introT=setTimeout(()=>o.hidden=true,2600);sBell()}}
+const n=L.c[0].length;if(!P||P.c[0].length!==n){lrBuild(n);if(live){$("ovib").textContent="Lightning round";$("ovis").textContent=`Reach ${L.goal} points`;const o=$("ovi");o.classList.remove("red");o.hidden=false;clearTimeout(introT);introT=setTimeout(()=>o.hidden=true,2600);sBell()}}
 let ding=0,buzz=0;for(let k=0;k<2;k++)for(let i=0;i<n;i++){const x=L.c[k][i],was=P&&P.c[0].length===n?P.c[k][i]:null;if(x&&(!was||x[0]!==was[0]||x[1]!==was[1])){lrSet(k,i,x);if(!was&&!(k===0&&P&&P.h1&&!L.h1)){if(x[1])ding++;else buzz++}}else if(!x&&was)lrSet(k,i,null);else if(x&&!was)lrSet(k,i,x)}
 if(!P||P.c[0].length!==n)for(let k=0;k<2;k++)for(let i=0;i<n;i++)lrSet(k,i,L.c[k][i]);
 if(live&&P){if(ding)sDing();else if(buzz)sBuzz();if(L.dseq>P.dseq||L.tseq>P.tseq)sBuzz()}
@@ -644,7 +699,7 @@ for(let k=0;k<2;k++)$("tlp"+k).classList.toggle("on",L.pl===k&&!L.done);
 lrEnd=L.tr?performance.now()+L.tl*1000:null;lrRest=L.tl;lrSec=-1;if(P&&P.tr&&!L.tr)lrSec=Math.ceil(L.tl-1e-6);lrTick();
 const bank=$("tbank");if(live&&P&&L.tot!==P.tot)countUp(bank,P.tot,L.tot);else bank.textContent=L.tot;$("trb").textContent="Lightning round";
 for(let i=0;i<2;i++)$("tt"+i).classList.toggle("ctrl",L.team===i&&!L.done);
-const w=$("ovw");w.hidden=!L.done;if(L.done){$("ovwj").hidden=true;const win=L.tot>=L.goal,tm=d.teams[L.team].name;w.querySelector("h2").textContent=win?`${tm} did it!`:`${L.tot} points!`;$("ovwp").textContent=win?`${L.tot} points in the lightning round. The goal was ${L.goal}.`:`${tm} needed ${L.goal} in the lightning round. So close!`;$("ovwb").hidden=false;$("ovwb").textContent="Merry Christmas!";if(live&&P&&!P.done)win?sWin():sBell()}}
+const w=$("ovw");w.hidden=!L.done;if(L.done){w.classList.remove("title");$("ovwj").hidden=true;const win=L.tot>=L.goal,tm=d.teams[L.team].name;w.querySelector("h2").textContent=win?`${tm} did it!`:`${L.tot} points!`;$("ovwp").textContent=win?`${L.tot} points in the lightning round. The goal was ${L.goal}.`:`${tm} needed ${L.goal} in the lightning round. So close!`;$("ovwb").hidden=false;$("ovwb").textContent="Merry Christmas!";if(live&&P&&!P.done)win?sWin():sBell()}}
 function buildBoard(d){const n=d.a.length+(d.a.length%2),rows=Math.max(1,n/2);const b=$("tboard");b.style.gridTemplateRows=`repeat(${Math.max(4,rows)},minmax(0,1fr))`;let h="";for(let i=0;i<Math.max(8,n);i++){if(i>=d.a.length){h+=`<div class="blank"></div>`;continue}h+=`<div class="tile still" id="tl${i}"><div class="face back g${(i+Math.floor(i/4))%2}"><span class="tag">${i+1}</span></div><div class="face front"><span class="ans"></span><span class="pt"></span></div></div>`}b.innerHTML=h;b.style.gridTemplateRows=`repeat(4,minmax(0,1fr))`;
 d.a.forEach((x,i)=>setTile(i,x,false));requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".tile.still").forEach(t=>t.classList.remove("still"))))}
 /* shrink long answers to fit the tile, then wrap to two lines if needed */
@@ -654,26 +709,31 @@ if(document.fonts){document.fonts.ready.then(refitAll);document.fonts.addEventLi
 function setTile(i,x,anim){const t=$("tl"+i);if(!t)return;if(!anim)t.classList.add("still");if(x){t.querySelector(".ans").textContent=x[0];fitAns(t.querySelector(".ans"));t.querySelector(".pt").textContent=x[1];t.classList.add("open")}else t.classList.remove("open")}
 function countUp(el,from,to){const t0=performance.now(),dur=1200;const step=t=>{const k=Math.min(1,(t-t0)/dur);el.textContent=Math.round(from+(to-from)*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 function showX(n){const o=$("ovx");o.firstElementChild.innerHTML="<span>X</span>".repeat(n);o.hidden=false;clearTimeout(xT);xT=setTimeout(()=>o.hidden=true,1300)}
-function intro(d){$("ovib").textContent=d.tb?"Tiebreaker":d.fin?"Final round":`Round ${d.round}`;$("ovis").textContent=d.mult===2?"Double points":d.mult===3?"Triple points":"";const o=$("ovi");o.hidden=false;clearTimeout(introT);introT=setTimeout(()=>o.hidden=true,2400)}
-function tvApply(raw){if(!valid(raw))return;const d=clean(raw),p=T;if(p&&d.hid===p.hid&&d.seq<=p.seq)return;T=d;
+function intro(d){$("ovib").textContent=d.tb?"Tiebreaker":d.fin?"Final round":`Round ${d.round}`;$("ovis").textContent=d.mult===2?"Double points":d.mult===3?"Triple points":"";const o=$("ovi");o.classList.remove("red");o.hidden=false;clearTimeout(introT);introT=setTimeout(()=>o.hidden=true,2400)}
+function tvApply(raw){if(!valid(raw))return;const d=clean(raw),p=T;if(p&&(d.at<p.at||d.hid===p.hid&&d.seq<=p.seq))return;T=d;
 const live=!!p&&tvStarted,playIntro=live&&d.iseq>p.iseq;
-$("ovw").hidden=!d.over;if(d.over){$("ovwj").hidden=true;const[a,b]=d.teams;$("ovw").querySelector("h2").textContent=d.winner===2?"It's a tie!":`${d.winner===0?a.name:b.name} wins!`;$("ovwp").textContent=`${a.name} ${a.score}, ${b.name} ${b.score}`;$("ovwb").hidden=false;$("ovwb").textContent="Merry Christmas!";if(live&&!p.over)sWin()}
+$("ovw").hidden=!d.over;if(d.over){$("ovw").classList.remove("title");$("ovwj").hidden=true;const[a,b]=d.teams;$("ovw").querySelector("h2").textContent=d.winner===2?"It's a tie!":`${d.winner===0?a.name:b.name} wins!`;$("ovwp").textContent=`${a.name} ${a.score}, ${b.name} ${b.score}`;$("ovwb").hidden=false;$("ovwb").textContent="Merry Christmas!";if(live&&!p.over)sWin()}
 if(!p||d.key!==p.key){buildBoard(d);if(live&&!d.over){intro(d);if(!playIntro)sBell()}}
 else{let added=0;d.a.forEach((x,i)=>{const was=p.a[i];if(x&&!was){setTile(i,x,true);added++}else if(!x&&was)setTile(i,null,true);else if(x&&was&&(x[0]!==was[0]||x[1]!==was[1]))setTile(i,x,false)});if(live&&added===1)sDing();else if(live&&added>1)sBell()}
-for(let i=0;i<2;i++){const el=$("ts"+i),to=d.teams[i].score;$("tn"+i).textContent=d.teams[i].name;$("tt"+i).classList.toggle("ctrl",d.control===i&&!d.over);
+for(let i=0;i<2;i++){const el=$("ts"+i),to=d.teams[i].score;$("tn"+i).textContent=d.teams[i].name;$("tt"+i).classList.toggle("ctrl",d.control===i&&!d.over&&!d.st);$("tt"+i).classList.toggle("steal",d.st&&d.control===1-i);
 if(live&&d.aseq>p.aseq&&d.award&&d.award.t===i){countUp(el,p.teams[i].score,to);const t=$("tt"+i);t.classList.remove("win");void t.offsetWidth;t.classList.add("win")}else el.textContent=to}
 if(live&&d.aseq>p.aseq)sWin();
 if(live&&d.xseq>p.xseq){showX(d.xn);sBuzz()}
-if(playIntro)sIntro();
+if(playIntro)titleSplash();
+if(live&&d.st&&!p.st&&d.control!=null){const who=d.teams[1-d.control].name;clearTimeout(stealT);stealT=setTimeout(()=>{flash("Steal!",`${who}, one answer to steal the points`,3200,1);sBell()},1250)}
+if(!d.st)clearTimeout(stealT);
 $("tbank").textContent=d.bank;$("trb").textContent=(d.tb?"Tiebreaker":d.fin?"Final round":`Round ${d.round}`)+(d.mult===2?", double points":d.mult===3?", triple points":"");
 const tq=$("tq");tq.textContent=d.q||"Christmas Feud";tq.classList.toggle("title",!d.q);
 
 $("tx").innerHTML=[0,1,2].map(i=>`<span class="sx${i<d.strikes?" on":""}">X</span>`).join("");
 tvLR(d,p,live)}
-function tvStart(){setInterval(lrTick,100);garland($("tvgar"),1600);fit();addEventListener("resize",fit);
+function snow(el,n){if(!el||el.childElementCount)return;let h="";for(let i=0;i<n;i++){const z=2+Math.random()*7,d=7+Math.random()*10;h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;opacity:${(.35+Math.random()*.55).toFixed(2)};--dx:${(Math.random()*80-40).toFixed(0)}px;animation-duration:${d.toFixed(1)}s;animation-delay:-${(Math.random()*d).toFixed(1)}s"></i>`}el.innerHTML=h}
+let splashT=0;function titleSplash(){const len=sIntro()||5.5;const w=$("ovw");if(!w.hidden&&w.classList.contains("title"))return;const o=$("ovt");o.hidden=false;const l=o.querySelector(".logo");l.style.animation="none";void l.offsetWidth;l.style.animation="";clearTimeout(splashT);splashT=setTimeout(()=>o.hidden=true,len*1000)}
+function jingleBtn(b){let t=0;b.onclick=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){return}const len=sIntro()||5.5;b.classList.add("on");clearTimeout(t);t=setTimeout(()=>b.classList.remove("on"),len*1000)}}
+function tvStart(){snow($("ovwsnow"),70);snow($("ovtsnow"),90);garland($("ovwgar"),1600);garland($("ovtgar"),1600);setInterval(lrTick,100);garland($("tvgar"),1600);fit();addEventListener("resize",fit);
 $("tx").innerHTML=[0,1,2].map(()=>`<span class="sx">X</span>`).join("");
 buildBoard({a:new Array(8).fill(null)});
-$("ovs").onclick=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();loadBuzz();loadDing()}catch(e){}tvStarted=true;$("ovs").hidden=true;fs()};
+$("ovs").onclick=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();loadBuzz();loadDing()}catch(e){}tvStarted=true;$("ovs").hidden=true;fs();if(!T||(!T.over&&!T.lr&&T.round===1&&T.teams.every(t=>t.score===0)&&!T.a.some(Boolean)))setTimeout(titleSplash,350)};
 $("stage").addEventListener("dblclick",e=>{if(tvStarted)fs()});
 if(bc){bc.addEventListener("message",e=>tvApply(e.data));const hi=()=>{try{bc.postMessage({hello:"tv"})}catch(e){}};hi();setInterval(hi,3000)}
 roomP.then(r=>{if(!r){tvPeerStart();return}r.presence({role:"tv"}).catch(()=>{});r.on("state",m=>tvApply(m.data));r.emit("hello",{}).catch(()=>{});
@@ -725,6 +785,7 @@ if(v==="host"&&!hostStarted){hostStarted=true;window.claude?.hot?.ready?window.c
 if(v==="tv"&&!tvStartedOnce){tvStartedOnce=true;tvStart()}}
 let tvStartedOnce=false;
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{const g=b.dataset.go;if(g==="pick"){history.replaceState(null,"",location.pathname+location.search);route()}else location.hash=g}));
+snow($("picksnow"),60);garland($("pickgar"),1600);jingleBtn($("pickj"));
 addEventListener("hashchange",route);route();
 }
 </script>

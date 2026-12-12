@@ -10,13 +10,15 @@ One-time setup: in this repository on GitHub, go to **Settings → Pages**. Unde
 
 **https://kyle-b-frazier.github.io/Family-Fued---Christmas-Party/**
 
-1. **On the TV:** open that link on the computer connected to the TV, choose **This is the TV**, and click **Start the board** to turn on sound and go full screen. The TV shows a 4-letter **game code** and a QR code.
+1. **On the TV:** open that link on the computer connected to the TV, choose **This is the TV**, and click **Start the show ♪** to turn on sound and go full screen. The Christmas Feud title screen comes up and the intro jingle plays. The TV shows a 4-letter **game code** and a QR code.
 2. **On the host's phone:** scan the QR code with the phone's camera. Or open the same link, choose **This is the host's phone**, and type the game code. The top bar turns green and says **TV … connected**.
 
 The phone connects to the TV directly through the free [PeerJS](https://peerjs.com) service. Both devices need internet, but they don't need to be on the same Wi-Fi. It's quickest when the phone and the TV computer are on the **same Wi-Fi**: then they talk to each other directly instead of through a relay server. The TV keeps its game code if the page is reloaded, and the phone reconnects on its own. The code also stays in the corner of the board in case you need to reconnect a phone mid-game.
 
 ### Option B: the Claude link
 Open the game's Claude artifact link on both screens and choose **This is the TV** or **This is the host's phone**. Both screens need to be signed in to Claude with the game owner's account. No code is needed.
+
+The home page (the link with nothing after it) has a **Play the jingle** button if you want to hear the intro on any device.
 
 **On either option:** double-click the TV board to leave or re-enter full screen. The phone sees every answer, and the TV only gets an answer when the host reveals it.
 
@@ -26,8 +28,9 @@ Open the game's Claude artifact link on both screens and choose **This is the TV
    - Each time a player gives an answer that's on the board, tap it in the list. It flips open on the TV and the points go into the bank. If an answer isn't on the board, tap **Not on the board (X)**: a single X shows on the TV, but it doesn't count as a strike.
    - When you've decided who won the face-off, tap **[team] won**. The phone asks whether that team wants to **Play** or **Pass**, and then sets the playing team.
    - You can always tap **Playing** under **Teams** to set it by hand.
+   - The playing team's box on the TV glows green with a **PLAYING** tag, and the phone shows "▶ [team] is playing" under the top bar.
 3. When a group gives an answer on the board, tap it in the list. It flips open on the TV and the points go into the bank.
-4. For a wrong answer, tap **Wrong answer (X)**. A big X shows on the TV. After three, the other group gets one guess to steal. If their answer is on the board, tap it and they take the bank. If not, tap **Steal missed (X)** and the playing group keeps it.
+4. For a wrong answer, tap **Wrong answer (X)**. A big X shows on the TV. After three, the other group gets one guess to steal. The TV flashes **Steal!** with that group's name, and their box turns red with a **STEAL!** tag. The phone shows a red "STEAL! [team] is going for the steal" bar. If their answer is on the board, tap it and they take the bank. If not, tap **Steal missed (X)** and the playing group keeps it.
 5. The phone gives out the points by itself: to the playing group when they clear the board or the steal misses, and to the other group when the steal hits. (Under **Game settings** you can still award the bank by hand.)
 6. Tap **Reveal the rest** if you like: it opens the remaining answers one at a time, a couple of seconds apart, so the room can shout guesses (tap **Stop revealing** to pause). Then tap **Next question**. The TV shows the next round's screen.
 7. A game is **4 rounds**: rounds 1–2 are face value, round 3 is double and round 4 (the final round) is triple. If it's tied after round 4, there's a triple-point tiebreaker. After the last round, tap **Finish the game** to show the winner on the TV, then play the lightning round. **Start the next game** resets the scores and goes on with new questions. You can change the points under **Game settings**.
@@ -44,6 +47,9 @@ When the main game ends, tap **Start the lightning round** on the phone. One tea
 4. Tap **Reveal Player 2's answers**, then **Show the final result**. Reaching 200 points between them wins.
 
 Undo works here too. **Back to the main game** returns to the regular board.
+
+### How the game saves
+Every tap on the phone is saved on the phone right away, so reloading the page or closing the browser picks up where you left off. The TV is only a display: it shows whatever the phone last sent, and it catches up after a reload. Each saved state is time-stamped, so the TV ignores old states sent by a forgotten tab or a second phone. If the host page is open in two tabs on the same phone, both follow the newest state. A quick double tap on **Next question** counts only once, so the round number can't skip ahead. Use a single phone as host.
 
 ## Questions
 There are 47 built-in questions: 27 about Christmas and 20 that aren't, alternating so the game switches back and forth. They all have answers you can guess and argue about: the most-hated Christmas song, when the tree comes down, the one utensil you'd keep for life, the food you can't stand. Yes/no and "how much do you agree" questions were left out because they don't play well. Every answer and point value comes from a real, published US poll:
