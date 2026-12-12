@@ -134,6 +134,7 @@ button{cursor:pointer}
 .small{font-size:14px;color:var(--soft);margin:0}
 .undo{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#ffffff22;border:2px solid #ffffff55;color:var(--ink);margin-left:auto}
 .undo:disabled{opacity:.3;cursor:default}
+@media (max-width:430px){.hbar{flex-wrap:nowrap;gap:6px}.hstat{gap:6px}.hstat span:last-child{display:none}.conn{font-size:13px;padding:5px 9px;white-space:nowrap}}
 .undo:focus-visible{outline:3px solid var(--gold)}
 .fo{border:3px solid var(--gold)}
 .fo .btn{width:100%}
@@ -486,7 +487,7 @@ return`Neither was on the board. ${t}, your turn: any answer on the board wins.`
 function foRender(){const on=foOn();$("hfo").hidden=!on;$("bX").hidden=$("hx").hidden=on;$("bA0").parentNode.hidden=on;if(!on)return;const f=S.fo,b=$("fob");
 const btn=(id,cls,txt)=>`<button class="btn big ${cls}" data-fo="${id}" type="button">${esc(txt)}</button>`;
 if(f.step==="buzz"){$("fot").textContent="Face-off";$("fos").textContent="Read the question. Which team buzzed in first?";b.innerHTML=btn("b0","gold",nm(0))+btn("b1","gold",nm(1))}
-else if(f.step==="pp"){$("fot").textContent=`${nm(f.win)} won the face-off`;$("fos").textContent="Do they want to play this question or pass it to the other team?";b.innerHTML=btn("play","gold",`Play (${nm(f.win)})`)+btn("pass","",`Pass to ${nm(1-f.win)}`)}
+else if(f.step==="pp"){$("fot").textContent=`${nm(f.win)} won the face-off`;$("fos").textContent=`Do they want to play this question, or pass it to ${nm(1-f.win)}?`;b.innerHTML=btn("play","gold","Play")+btn("pass","","Pass")}
 else{$("fot").textContent=`${nm(f.turn)} is answering`;$("fos").textContent="Tap their answer in the list above. If it isn't there:";b.innerHTML=btn("miss","red full","Not on the board (X)")}}
 function foClick(id){const f=S.fo;if(!foOn())return;
 if(id==="b0"||id==="b1"){const t=+id[1];change(()=>{S.fo={step:"ans",first:t,turn:t,n:0,a1:null}},`${nm(t)} buzzed in first`)}
