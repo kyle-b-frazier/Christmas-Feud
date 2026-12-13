@@ -53,7 +53,7 @@ The lightning round starts by itself after round 4 (or the tiebreaker). Once rou
 
 ### Commercial breaks
 
-Three goofy one-minute "paid programming" ads play on the TV in every game: after rounds 2 and 4 (a few seconds after the points are given out, or as soon as you tap **Next question**), and once more about 8 seconds after the lightning round result shows. The ads take turns, with the three Drip ads spread evenly among the others: Drip (Wake up!), Joshuwa Clare Real Estate, Bethany Francis Ultrasound, Drip (Holiday drinks), Nate Schlichter Landscaping, Drip (The coffee crawl), Adam Wise (Architect), then back to the start. The order carries on into the next game.
+Three goofy one-minute "paid programming" ads play on the TV in every game: after rounds 2 and 4 (a few seconds after the points are given out, or as soon as you tap **Next question**), and once more about 8 seconds after the lightning round result shows. The ads take turns, with the three Drip ads spread evenly among the others: Drip (Wake up!), Joshuwa Clare Real Estate, Bethany Francis Ultrasound, Drip (Holiday drinks), Nate Schlichter Landscaping, Chloë's Critter Care, Drip (The coffee crawl), Adam Wise (Architect), then back to the start. The order carries on into the next game.
 
 Just want to watch the commercials? Tap **Just here for the commercials?** at the bottom of the start screen (or add `#ads` to the address). That plays them on one phone or computer, one at a time or all in a row, with no second screen and no game. After round 4 the lightning round waits for the ad to finish.
 
