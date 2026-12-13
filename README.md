@@ -42,10 +42,10 @@ The **undo arrow** in the top-right corner of the phone takes back the last thin
 
 The lightning round starts by itself after round 4 (or the tiebreaker). Once round 4's points are given out, the phone counts down 10 seconds (tap **Reveal the rest** first if you want the board opened), then the TV announces "[team] wins! On to the lightning round". Tap the countdown button to go right away. The winning team sends up two players, and 200 points between them wins.
 
-1. **Player 1:** send Player 2 out of the room and tap **Start Player 1's clock** (30 seconds). The first question pops up on the TV above the answer board, and on your phone with its answers as big buttons.
+1. **Player 1:** send Player 2 out of the room and tap **Start Player 1's clock** (30 seconds). The first question pops up on the TV in a big box above the answer board, and on your phone with its answers as big buttons.
 2. Read the question, and tap the answer the player gives. The next question comes up right away, on the TV and the phone. Tap **Not on the board** for a miss, or **Pass** to skip: passed questions come back at the end if there's time left.
-3. When all 5 are answered or the clock runs out, the TV reveals Player 1's answers one at a time, with a ding for each hit and a buzzer for a miss. Nothing to tap.
-4. **Player 2:** bring them back in (Player 1's answers are covered on the TV) and tap **Start Player 2's clock** (37 seconds). Same thing. If they repeat one of Player 1's answers, tap it: the TV buzzes and they try again.
+3. When all 5 are answered or the clock runs out, the TV reveals Player 1's answers one at a time, showing each question again above the board as its answer opens, with a ding for each hit and a buzzer for a miss. Nothing to tap.
+4. **Player 2:** bring them back in (Player 1's answers are covered on the TV) and tap **Start Player 2's clock** (37 seconds). Same thing. If they repeat one of Player 1's answers, tap the red **Duplicate! Same as Player 1** button (or the answer itself, marked "Player 1"): the TV plays a different "try again" buzzer, flashes **Duplicate!**, and they answer again.
 5. When Player 2 is done, Player 1's answers come back, Player 2's are revealed, and the **final result** goes up on the TV by itself.
 6. Tap **Start a new game**. The TV goes back to the title screen with the theme music, ready for new team names and round 1.
 
