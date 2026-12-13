@@ -27,6 +27,7 @@ button{cursor:pointer}
 .btn:hover{background:#ffffff22}
 .btn:active{transform:translateY(1px)}
 .btn:disabled{opacity:.4;cursor:default}
+.resm{position:fixed;inset:0;z-index:99;background:#081422f2;display:flex;align-items:center;justify-content:center;padding:20px}.resm[hidden]{display:none}.resb{max-width:420px;width:100%;text-align:center;display:flex;flex-direction:column;gap:12px}.resb h2{margin:0;color:var(--gold)}.resb p{margin:0}.resi{font-weight:800;padding:10px;border-radius:12px;background:#ffffff12}
 .btn.red{background:var(--red);border-color:#ff8a95;color:#fff}
 .btn.gold{background:var(--gold);border-color:#ffe3a0;color:var(--dark)}
 .btn.on{background:var(--gold);color:var(--dark);border-color:#ffe3a0}
@@ -417,7 +418,7 @@ textarea{width:100%;min-height:50vh;font-size:16px;line-height:1.45;background:#
   </div>
 </section>
 
-<section id="host" hidden>
+<section id="host" hidden><div class="resm" id="resm" hidden><div class="resb"><h2>Welcome back!</h2><p>There's a game from last time saved on this phone:</p><p class="resi" id="resi"></p><button type="button" class="btn gold big" id="bNewG">🎄 Start a new game</button><button type="button" class="btn big" id="bResG">Continue previous game</button></div></div>
   <div class="hwrap">
     <div class="hbar">
       <span class="conn" id="conn">Connecting…</span>
@@ -689,7 +690,7 @@ const ROUNDS=4;const tied=()=>S.teams[0].score===S.teams[1].score;
 const cur=()=>S.qs[S.qi];
 const nm=i=>S.teams[i].name.trim()||(i?"Right team":"Left team");
 function bump(){seq++;if(S)S.at=Math.max(Date.now(),(S.at||0)+1)}
-function persist(){try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}}
+let resumeS=null;function persist(){if(resumeS)return;try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}}
 function payload(){const q=cur();let winner=-1;if(S.over){const[a,b]=S.teams;winner=a.score===b.score?2:a.score>b.score?0:1}
 return{v:1,hid,seq,at:S.at||0,ad:S.ad&&ADS[S.ad.id]?{id:S.ad.id,n:S.ad.n,x:!!S.ad.x}:null,st:S.control!=null&&S.strikes>=3&&!S.awarded&&!S.over&&!S.lr,tb:S.round>ROUNDS,fin:S.round===ROUNDS,lr:S.lr?lrPayload():null,key:`${S.gid}:${S.qi}:${S.round}`,mxn:S.mxn|0,mxl:S.title&&S.mxe?Math.max(0,Math.ceil((S.mxe-Date.now())/1000)):0,teams:S.teams.map((t,i)=>({name:(t.name.trim()||(i?"Right team":"Left team")).slice(0,28),score:t.score,bg:TBGK.includes(t.bg)?t.bg:""})),q:S.showQ?q.q.slice(0,160):"",a:q.a.map((a,i)=>S.rev.includes(i)?[String(a[0]).slice(0,40),a[1]]:null),strikes:S.strikes,xseq:S.xseq,xn:S.xn,ti:!!S.title&&!S.lr&&!S.over,bank:S.awarded?0:S.bank*S.mult,mult:S.mult,round:S.round,control:S.control,aseq:S.aseq,award:S.lastAward,over:S.over,winner}}
 function broadcast(){const p=payload();try{bc&&bc.postMessage(p)}catch(e){}if(pc&&pcOpen)try{pc.send(p)}catch(e){}if(room)room.emit("state",p).then(()=>{if(sendErr){sendErr="";conn()}}).catch(e=>{sendErr=e&&e.code==="not_permitted"?"Only the page's owner or an editor can host":"";conn()})}
@@ -822,7 +823,11 @@ let nextAt=0;function next(){if(Date.now()-nextAt<700)return;nextAt=Date.now();i
 change(()=>{if(!S.played.includes(S.qi))S.played.push(S.qi);const j=end?-1:nextQ();if(j<0){S.over=true;if(!tied())S.lr=lrFresh(S.teams[0].score>S.teams[1].score?0:1);return}S.qi=j;S.round++;roundReset()},end?"go to the lightning round":"next question")}
 
 function hostStart(d){S=d&&d.teams&&d.qs?d:null;if(!S){try{const t=localStorage.getItem(SKEY);if(t){const v=JSON.parse(t);if(v&&v.teams&&v.qs)S=v}}catch(e){}}if(S&&S.qv!==QV&&!savedQs()){const names=S.teams.map(t=>t.name),bgs=S.teams.map(t=>t.bg||"");S=fresh();S.teams.forEach((t,i)=>{t.name=names[i];t.bg=bgs[i]});roundReset()}if(!S){S=fresh();roundReset()}
-S.at=Math.max(Date.now(),(S.at||0)+1);S.showQ=S.showQ!==false;S.xseq=S.xseq|0;S.aseq=S.aseq|0;S.title=!!S.title;S.gid=S.gid||"g";S.lr=S.lr||null;if(S.fo===undefined)S.fo=S.control==null&&!S.awarded?{step:"open"}:null;
+if(!d&&(S.round>1||S.over||S.lr||!S.title||S.rev.length||S.teams.some(t=>t.score))){resumeS=S;S=fresh();roundReset();$("resi").textContent=(resumeS.lr||resumeS.over?"Final round":"Round "+resumeS.round)+": "+resumeS.teams.map(t=>t.name+" "+t.score).join(" vs ");$("resm").hidden=false}
+norm();
+$("bResG").onclick=()=>{if(!resumeS)return;S=resumeS;resumeS=null;norm();$("resm").hidden=true;hist=[];persist();hRender();broadcast()};
+$("bNewG").onclick=()=>{const keep=resumeS;resumeS=null;$("resm").hidden=true;if(keep){S=fresh();roundReset();norm()}hist=[];persist();hRender();broadcast()};
+function norm(){S.at=Math.max(Date.now(),(S.at||0)+1);S.showQ=S.showQ!==false;S.xseq=S.xseq|0;S.aseq=S.aseq|0;S.title=!!S.title;S.gid=S.gid||"g";S.lr=S.lr||null;if(S.fo===undefined)S.fo=S.control==null&&!S.awarded?{step:"open"}:null}
 window.claude?.hot?.snapshot?.(()=>S);
 addEventListener("storage",e=>{if(e.key!==SKEY||!e.newValue)return;try{const v=JSON.parse(e.newValue);if(v&&v.teams&&v.qs&&(v.at||0)>(S.at||0)){stopSeq();S=v;hist=[];undoMsg="";hRender()}}catch(_){}});
 $("alist").addEventListener("click",e=>{const b=e.target.closest(".arow");if(b)reveal(+b.dataset.i)});
