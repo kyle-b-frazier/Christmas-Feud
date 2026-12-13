@@ -913,8 +913,15 @@ function countUp(el,from,to){const t0=performance.now(),dur=1200;const step=t=>{
 function showX(n){const o=$("ovx");o.firstElementChild.innerHTML="<span>X</span>".repeat(n);o.hidden=false;clearTimeout(xT);xT=setTimeout(()=>o.hidden=true,1300)}
 function intro(d){$("ovib").textContent=d.tb?"Tiebreaker":d.fin?"Final round":`Round ${d.round}`;$("ovis").textContent=d.mult===2?"Double points":d.mult===3?"Triple points":"";const o=$("ovi");o.classList.remove("red");o.hidden=false;clearTimeout(introT);introT=setTimeout(()=>o.hidden=true,2400)}
 let mxI=0;function matchup(n){const o=$("ovt"),c=$("ovtcd");o.classList.remove("mx");void o.offsetWidth;o.classList.add("mx");clearInterval(mxI);c.textContent="Get ready for Round 1!"}
+const BGOK={},BGTRY={};
+function bgLoad(k){if(BGOK[k]||BGTRY[k]>=8||BGTRY[k+"_p"])return;const n=BGTRY[k]=(BGTRY[k]||0)+1;BGTRY[k+"_p"]=1;const src=TBG[k]+(n>1?"?r="+n:""),im=new Image();
+const ok=()=>{BGTRY[k+"_p"]=0;BGOK[k]=src;if(T)tvBgs(T)},bad=()=>{BGTRY[k+"_p"]=0;setTimeout(()=>bgLoad(k),700*n)};
+im.onload=()=>{im.decode?im.decode().then(ok,ok):ok()};im.onerror=bad;im.src=src}
+function tvBgs(d){let ph=false;for(let i=0;i<2;i++){const bg=d.teams[i].bg;if(bg){ph=true;bgLoad(bg)}const src=bg&&BGOK[bg]||"",o=$("ovtph"+i),b=$("tbg"+i),t=$("tt"+i);
+if(o.dataset.src!==src){o.dataset.src=src;if(src){o.style.backgroundImage=b.style.backgroundImage=`url("${src}")`}else b.style.backgroundImage="none"}
+o.classList.toggle("on",!!src);t.classList.toggle("has",!!src);t.classList.toggle("pp",bg==="boys"||bg==="girls")}return ph}
 function tvApply(raw){if(!valid(raw))return;const d=clean(raw),p=T;if(p&&(d.at<p.at||d.hid===p.hid&&d.seq<=p.seq))return;T=d;
-const live=!!p&&tvStarted;$("ovt").hidden=!d.ti;$("ovtn0").textContent=d.teams[0].name;$("ovtn1").textContent=d.teams[1].name;{let ph=false;for(let i=0;i<2;i++){const bg=d.teams[i].bg,u=bg?`url(${TBG[bg]})`:"",o=$("ovtph"+i),b=$("tbg"+i);if(bg)ph=true;if(o.dataset.bg!==bg){o.dataset.bg=bg;if(u)o.style.backgroundImage=u;b.style.backgroundImage=u||"none"}o.classList.toggle("on",!!bg);$("tt"+i).classList.toggle("has",!!bg);$("tt"+i).classList.toggle("pp",bg==="boys"||bg==="girls")}$("ovt").classList.toggle("ph",ph);if(!d.ti){$("ovt").classList.remove("mx");clearInterval(mxI)}else if(ph&&d.mxl>0&&(!p||d.mxn!==p.mxn))matchup(d.mxl)}
+const live=!!p&&tvStarted;$("ovt").hidden=!d.ti;$("ovtn0").textContent=d.teams[0].name;$("ovtn1").textContent=d.teams[1].name;{const ph=tvBgs(d);$("ovt").classList.toggle("ph",ph);if(!d.ti){$("ovt").classList.remove("mx");clearInterval(mxI)}else if(ph&&d.mxl>0&&(!p||d.mxn!==p.mxn))matchup(d.mxl)}
 $("ovw").hidden=!d.over;if(d.over){$("ovw").classList.remove("title");$("ovwj").hidden=true;const[a,b]=d.teams;$("ovw").querySelector("h2").textContent=d.winner===2?"It's a tie!":`${d.winner===0?a.name:b.name} wins!`;$("ovwp").textContent=`${a.name} ${a.score}, ${b.name} ${b.score}`;$("ovwb").hidden=false;$("ovwb").textContent="Merry Christmas!";if(live&&!p.over)sWin()}
 if(!p||d.key!==p.key){buildBoard(d);if(live&&!d.over&&!d.ti){intro(d);sIntro()}}
 else{let added=0;d.a.forEach((x,i)=>{const was=p.a[i];if(x&&!was){setTile(i,x,true);added++}else if(!x&&was)setTile(i,null,true);else if(x&&was&&(x[0]!==was[0]||x[1]!==was[1]))setTile(i,x,false)});if(live&&added===1)sDing();else if(live&&added>1)sBell()}
@@ -1070,7 +1077,7 @@ function tvMusic(){if(adsOnly){sLoop.stop();return}const w=$("ovw"),want=(tvStar
 function pickMusic(){const h=$("pickhint");if($("pick").hidden){if($("tv").hidden)sLoop.stop();else tvMusic();return}try{ac=ac||new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
 if(ac.state==="running"){h.hidden=true;sLoop.start();return}h.hidden=false;try{const r=ac.resume();r&&r.then&&r.then(()=>{if(!$("pick").hidden&&ac.state==="running"){h.hidden=true;sLoop.start()}}).catch(()=>{})}catch(e){}}
 function pickGesture(e){if(!ac||$("pick").hidden)return;try{ac.resume()}catch(_){}if(!(e.target&&e.target.closest&&e.target.closest("[data-go]")))setTimeout(pickMusic,0)}
-function tvStart(){snow($("ovwsnow"),70);snow($("ovtsnow"),90);garland($("ovwgar"),1600);garland($("ovtgar"),1600);setInterval(lrTick,100);garland($("tvgar"),1600);fit();addEventListener("resize",fit);
+function tvStart(){TBGK.forEach(bgLoad);snow($("ovwsnow"),70);snow($("ovtsnow"),90);garland($("ovwgar"),1600);garland($("ovtgar"),1600);setInterval(lrTick,100);garland($("tvgar"),1600);fit();addEventListener("resize",fit);
 $("tx").innerHTML=[0,1,2].map(()=>`<span class="sx">X</span>`).join("");
 buildBoard({a:new Array(8).fill(null)});
 try{speechSynthesis.getVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener("voiceschanged",()=>{adVoiceC={}})}catch(e){}
