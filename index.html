@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christmas Feud</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🎄%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -99,13 +100,14 @@ button{cursor:pointer}
 .ovtph.r{left:auto;right:0;-webkit-mask-image:linear-gradient(270deg,#000 45%,#0000);mask-image:linear-gradient(270deg,#000 45%,#0000);animation-delay:-12s}
 .ovtph::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 50%,#0000,#000a),linear-gradient(#0000 55%,#000b)}
 .ovtph.on{opacity:1}
+.ovtph{will-change:transform,opacity;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 @keyframes ovtkb{from{transform:scale(1)}to{transform:scale(1.08)}}
 .ovtcd{position:absolute;left:0;right:0;bottom:46px;z-index:1;text-align:center;font:900 34px Nunito,sans-serif;color:var(--gold);text-shadow:0 3px 10px #000;letter-spacing:.04em;opacity:0}
 .ovt.mx .ovtcd{animation:adup .6s 2.4s both}
 .ovt.mx .ovtph{animation:mxl 1.3s cubic-bezier(.2,.8,.2,1) both,ovtkb 24s 1.3s ease-in-out infinite alternate}
 .ovt.mx .ovtph.r{-webkit-animation:mxr 1.3s cubic-bezier(.2,.8,.2,1) 0s 1 normal both,ovtkb 24s ease-in-out 1.3s infinite alternate none;animation:mxr 1.3s cubic-bezier(.2,.8,.2,1) 0s 1 normal both,ovtkb 24s ease-in-out 1.3s infinite alternate none}
-@keyframes mxl{from{transform:translateX(-60%);opacity:0}to{transform:none;opacity:1}}
-@keyframes mxr{from{transform:translateX(60%);opacity:0}to{transform:none;opacity:1}}
+@keyframes mxl{from{transform:translateX(-8%) scale(1.04);opacity:0}to{transform:none;opacity:1}}
+@keyframes mxr{from{transform:translateX(8%) scale(1.04);opacity:0}to{transform:none;opacity:1}}
 .ovt.mx .logo{animation:pop .8s .2s cubic-bezier(.3,1.5,.5,1) both}
 .ovt.mx .tvvs b{animation:adslam .7s 1.2s both}
 .ovt.mx .tvvs b+i+b{animation-delay:1.9s}
