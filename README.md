@@ -53,7 +53,7 @@ The lightning round starts by itself after round 4 (or the tiebreaker). Once rou
 
 ### Commercial breaks
 
-After rounds 2 and 4, a goofy one-minute "paid programming" ad plays on the TV by itself, a few seconds after the points are given out (or as soon as you tap **Next question**). The ads take turns, with the Drip ads alternating with the others: Drip (Wake up!), Joshuwa Clare Real Estate, Drip (Holiday drinks), Bethany Francis Ultrasound, Drip (The coffee crawl), Nate Schlichter Landscaping, Drip again, Adam Wise (Architect), and so on. The order carries on into the next game. After round 4 the lightning round waits for the ad to finish.
+After rounds 2 and 4, a goofy one-minute "paid programming" ad plays on the TV by itself, a few seconds after the points are given out (or as soon as you tap **Next question**). The ads take turns, with the three Drip ads spread evenly among the others: Drip (Wake up!), Joshuwa Clare Real Estate, Bethany Francis Ultrasound, Drip (Holiday drinks), Nate Schlichter Landscaping, Drip (The coffee crawl), Adam Wise (Architect), then back to the start. The order carries on into the next game. After round 4 the lightning round waits for the ad to finish.
 
 Use the **Commercial break** section on the phone (between rounds and on the title screen) to play any ad yourself, or tap **Stop the ad** to cut one short. Each ad has its own narrator (a different voice, pitch and speed), using the TV computer's built-in voices (Chrome on Windows or Mac works best), and captions show what is said. The ad photos are in the `ads` folder.
 
