@@ -18,7 +18,7 @@ The phone connects to the TV directly through the free [PeerJS](https://peerjs.c
 ### Option B: the Claude link
 Open the game's Claude artifact link on both screens and choose **This is the TV** or **This is the host's phone**. Both screens need to be signed in to Claude with the game owner's account. No code is needed.
 
-The home page (the link with nothing after it) plays the theme music on a loop too. Browsers only allow sound after a tap, so if it's silent, tap anywhere on the page.
+The home page (the link with nothing after it) plays the theme music on a loop too, and it keeps playing on the TV's waiting screen until the host's phone connects and round 1 starts. Browsers only allow sound after a tap, so if it's silent, tap anywhere on the page (or click **Start the show ♪** on the TV).
 
 **On either option:** double-click the TV board to leave or re-enter full screen. The phone sees every answer, and the TV only gets an answer when the host reveals it.
 
@@ -34,22 +34,22 @@ The home page (the link with nothing after it) plays the theme music on a loop t
 4. For a wrong answer, tap **Wrong answer (X)**. A big X shows on the TV. After three, the other group gets one guess to steal. The TV flashes **Steal!** with that group's name, and their box turns red with a **STEAL!** tag. The phone shows a red "STEAL! [team] is going for the steal" bar. If their answer is on the board, tap it and they take the bank. If not, tap **Steal missed (X)** and the playing group keeps it.
 5. The phone gives out the points by itself: to the playing group when they clear the board or the steal misses, and to the other group when the steal hits. (Under **Game settings** you can still award the bank by hand.)
 6. Tap **Reveal the rest** if you like: it opens the remaining answers one at a time, a couple of seconds apart, so the room can shout guesses (tap **Stop revealing** to pause). Then tap **Next question**. The TV shows the next round's screen.
-7. A game is **4 rounds**: rounds 1–2 are face value, round 3 is double and round 4 (the final round) is triple. If it's tied after round 4, there's a triple-point tiebreaker. Like the TV show, the game goes straight from the last round into the lightning round: tap **Go to the lightning round**, and the TV announces the winning team and starts the lightning round for them. After the lightning round, **Start the next game** resets the scores and opens a new game on the title screen, with new questions. You can change the points under **Game settings**.
+7. A game is **4 rounds**: rounds 1–2 are face value, round 3 is double and round 4 (the final round) is triple. If it's tied after round 4, there's a triple-point tiebreaker. Like the TV show, the game goes straight from the last round into the lightning round, by itself, a few seconds after the points are given out. After the lightning round, **Start a new game** resets the scores and opens a new game on the title screen, with new questions. You can change the points under **Game settings**.
 
 The **undo arrow** in the top-right corner of the phone takes back the last thing you did, and the message under the answers says what was undone, such as "Undid: revealed “Gingerbread”." Tap it again to go back further. Under **Game settings** you can also hide the question from the TV, jump to any question, edit questions, or start a new game (tap twice).
 
 ### Lightning round
 
-After round 4, tap **Go to the lightning round** on the phone. The winning team sends up two players. Their team is picked automatically, and you can switch it.
+The lightning round starts by itself after round 4 (or the tiebreaker). Once round 4's points are given out, the phone counts down 10 seconds (tap **Reveal the rest** first if you want the board opened), then the TV announces "[team] wins! On to the lightning round". Tap the countdown button to go right away. The winning team sends up two players, and 200 points between them wins.
 
-1. Send Player 2 out of the room. Tap **Start timer** (30 seconds), read the 5 questions fast, and tap the answer Player 1 gives on each card. Tap **Not on the board** for a miss. Nothing shows on the TV yet.
-2. Tap **Reveal Player 1's answers**. They open on the TV one at a time with a ding for each hit and a buzzer for a miss.
-3. Switch to **Player 2** and bring them back in. Player 1's answers get covered on the TV. Player 2 gets 37 seconds. If they repeat one of Player 1's answers, tap it: the TV buzzes and they try again.
-4. Tap **Reveal Player 2's answers**, then **Show the final result**. Reaching 200 points between them wins.
+1. **Player 1:** send Player 2 out of the room and tap **Start Player 1's clock** (30 seconds). The first question pops up on the TV above the answer board, and on your phone with its answers as big buttons.
+2. Read the question, and tap the answer the player gives. The next question comes up right away, on the TV and the phone. Tap **Not on the board** for a miss, or **Pass** to skip: passed questions come back at the end if there's time left.
+3. When all 5 are answered or the clock runs out, the TV reveals Player 1's answers one at a time, with a ding for each hit and a buzzer for a miss. Nothing to tap.
+4. **Player 2:** bring them back in (Player 1's answers are covered on the TV) and tap **Start Player 2's clock** (37 seconds). Same thing. If they repeat one of Player 1's answers, tap it: the TV buzzes and they try again.
+5. When Player 2 is done, Player 1's answers come back, Player 2's are revealed, and the **final result** goes up on the TV by itself.
+6. Tap **Start a new game**. The TV goes back to the title screen with the theme music, ready for new team names and round 1.
 
-5. Tap **Start the next game** (it turns gold once the result is up). A new game begins on the title screen.
-
-Undo works here too, including after **Start the next game**.
+**Pause** stops the clock if something goes wrong, and **Finish this player** ends a turn early. Undo works here too: it takes back the last answer you tapped. **Quit to a new game** at the bottom bails out of the lightning round.
 
 ### How the game saves
 Every tap on the phone is saved on the phone right away, so reloading the page or closing the browser picks up where you left off. The TV is only a display: it shows whatever the phone last sent, and it catches up after a reload. Each saved state is time-stamped, so the TV ignores old states sent by a forgotten tab or a second phone. If the host page is open in two tabs on the same phone, both follow the newest state. A quick double tap on **Next question** counts only once, so the round number can't skip ahead. Use a single phone as host.
