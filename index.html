@@ -80,6 +80,24 @@ button{cursor:pointer}
 .tvhead{position:absolute;left:60px;right:60px;top:64px;height:196px;display:grid;grid-template-columns:1fr 400px 1fr;gap:36px}
 .tvteam{background:var(--panel);border:5px solid #ffffff1f;border-radius:28px;display:grid;place-items:center;align-content:center;text-align:center;padding:8px 22px;transition:border-color .3s,box-shadow .3s}
 .tvteam{position:relative}
+.tbgi{position:absolute;inset:0;border-radius:23px;background:center 35%/cover no-repeat;opacity:0;transition:opacity .8s;overflow:hidden;z-index:0}
+.tbgi::after{content:"";position:absolute;inset:0;background:linear-gradient(#08142266,#081422d9);transition:background .3s}
+.tvteam.has .tbgi{opacity:1}
+.tvteam.ctrl .tbgi::after{background:linear-gradient(#1d6b4555,#0e4a2ee0)}
+.tvteam.steal .tbgi::after{background:linear-gradient(#8a1a2855,#5e0f1ae6)}
+.tvteam .nm,.tvteam .sc{position:relative;z-index:1}
+.tvteam::before{z-index:2}
+.tvteam.has .nm{text-shadow:0 3px 10px #000c}
+.ovtph{position:absolute;top:0;bottom:0;left:0;width:58%;background:center/cover no-repeat;opacity:0;transition:opacity 1s;-webkit-mask-image:linear-gradient(90deg,#000 45%,#0000);mask-image:linear-gradient(90deg,#000 45%,#0000);animation:ovtkb 24s ease-in-out infinite alternate}
+.ovtph.r{left:auto;right:0;-webkit-mask-image:linear-gradient(270deg,#000 45%,#0000);mask-image:linear-gradient(270deg,#000 45%,#0000);animation-delay:-12s}
+.ovtph::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 50%,#0000,#000a),linear-gradient(#0000 55%,#000b)}
+.ovtph.on{opacity:1}
+@keyframes ovtkb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.ovt.ph .tvvs b{font-size:64px;text-shadow:0 4px 18px #000,0 3px 0 #000}
+.ovt .logo,.ovt .tvvs{position:relative;z-index:1}
+.tpre{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 12px}
+.tpre button{flex:1 1 140px;padding:10px 8px;border-radius:12px;border:2px solid #ffffff2a;background:#00000033;color:inherit;font:800 15px/1.2 Nunito,sans-serif;cursor:pointer}
+.tpre button.on{border-color:var(--gold);background:#f2c14e33;color:var(--gold)}
 .tvteam.ctrl{border-color:var(--gold);background:#1d6b45;box-shadow:0 0 0 8px #f2c14e66,0 0 70px #f2c14e88}
 .tvteam.steal{border-color:#ff8a95;background:#8a1a28;box-shadow:0 0 0 8px #ff5a6a66,0 0 70px #ff5a6a99;animation:stealp 1.2s ease-in-out infinite}
 .tvteam.steal::before{content:"STEAL!";position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;border:3px solid #fff;font:400 30px/1 "Lilita One",Nunito,sans-serif;letter-spacing:.08em;padding:6px 22px;border-radius:999px;box-shadow:0 4px 0 #00000055}
@@ -370,9 +388,9 @@ textarea{width:100%;min-height:50vh;font-size:16px;line-height:1.45;background:#
   <div class="stage" id="stage">
     <svg class="tvgar" id="tvgar" viewBox="0 0 1600 56" aria-hidden="true"></svg>
     <div class="tvhead">
-      <div class="tvteam" id="tt0"><div class="nm" id="tn0">Group One</div><div class="sc" id="ts0">0</div></div>
+      <div class="tvteam" id="tt0"><div class="tbgi" id="tbg0"></div><div class="nm" id="tn0">Group One</div><div class="sc" id="ts0">0</div></div>
       <div class="tvbank"><div class="rb" id="trb">Round 1</div><div class="bn" id="tbank">0</div></div>
-      <div class="tvteam" id="tt1"><div class="nm" id="tn1">Group Two</div><div class="sc" id="ts1">0</div></div>
+      <div class="tvteam" id="tt1"><div class="tbgi" id="tbg1"></div><div class="nm" id="tn1">Group Two</div><div class="sc" id="ts1">0</div></div>
     </div>
     <div class="tvq title" id="tq">Christmas Feud</div>
     <div class="tvboard" id="tboard"></div>
@@ -381,7 +399,7 @@ textarea{width:100%;min-height:50vh;font-size:16px;line-height:1.45;background:#
     <div class="ov ovx" id="ovx" hidden><div></div></div>
     <div class="ov ovi" id="ovi" hidden><div><b id="ovib">Round 2</b><span id="ovis"></span></div></div>
     <div class="ov ovw title" id="ovw"><div class="snow" id="ovwsnow" aria-hidden="true"></div><svg class="tvgar" id="ovwgar" viewBox="0 0 1600 56" aria-hidden="true"></svg><div class="ovwin"><div class="logo"><svg class="holly" viewBox="0 0 120 70" aria-hidden="true"><path d="M58 40C46 22 26 14 4 18c6 6 4 12 10 14-4 4 0 10 6 10-2 6 4 10 10 8 4 6 12 4 14 0 6 2 12-2 14-10z" fill="#2e8b57" stroke="#0d3b2a" stroke-width="3"/><path d="M62 40c12-18 32-26 54-22-6 6-4 12-10 14 4 4 0 10-6 10 2 6-4 10-10 8-4 6-12 4-14 0-6 2-12-2-14-10z" fill="#3aa268" stroke="#0d3b2a" stroke-width="3"/><circle cx="52" cy="46" r="9" fill="#d62839" stroke="#0d3b2a" stroke-width="2.5"/><circle cx="68" cy="46" r="9" fill="#e23b4c" stroke="#0d3b2a" stroke-width="2.5"/><circle cx="60" cy="58" r="9" fill="#c81f31" stroke="#0d3b2a" stroke-width="2.5"/><circle cx="49" cy="43" r="2.5" fill="#fff" opacity=".7"/><circle cx="65" cy="43" r="2.5" fill="#fff" opacity=".7"/></svg><span class="l1">Christmas</span><span class="l2">FEUD</span><span class="ltag">The Christmas party game show</span></div><h2>Christmas Feud</h2><p id="ovwp">Waiting for the host. Open this page on the host's phone and choose “This is the host's phone.”</p><div class="big" id="ovwb" hidden></div><div class="join" id="ovwj" hidden><div class="qr" id="ovwqr"></div><div><div class="lbl">Game code</div><div class="code" id="ovwcode"></div><p class="how" id="ovwhow"></p></div></div></div></div>
-    <div class="ov ovt" id="ovt" hidden><div class="snow" id="ovtsnow" aria-hidden="true"></div><svg class="tvgar" id="ovtgar" viewBox="0 0 1600 56" aria-hidden="true"></svg><div class="logo"><svg class="holly" viewBox="0 0 120 70" aria-hidden="true"><path d="M58 40C46 22 26 14 4 18c6 6 4 12 10 14-4 4 0 10 6 10-2 6 4 10 10 8 4 6 12 4 14 0 6 2 12-2 14-10z" fill="#2e8b57" stroke="#0d3b2a" stroke-width="3"/><path d="M62 40c12-18 32-26 54-22-6 6-4 12-10 14 4 4 0 10-6 10 2 6-4 10-10 8-4 6-12 4-14 0-6 2-12-2-14-10z" fill="#3aa268" stroke="#0d3b2a" stroke-width="3"/><circle cx="52" cy="46" r="9" fill="#d62839" stroke="#0d3b2a" stroke-width="2.5"/><circle cx="68" cy="46" r="9" fill="#e23b4c" stroke="#0d3b2a" stroke-width="2.5"/><circle cx="60" cy="58" r="9" fill="#c81f31" stroke="#0d3b2a" stroke-width="2.5"/><circle cx="49" cy="43" r="2.5" fill="#fff" opacity=".7"/><circle cx="65" cy="43" r="2.5" fill="#fff" opacity=".7"/></svg><span class="l1">Christmas</span><span class="l2">FEUD</span><span class="ltag">The Christmas party game show</span></div><div class="tvvs" id="ovtvs"><b id="ovtn0"></b><i>vs</i><b id="ovtn1"></b></div></div>
+    <div class="ov ovt" id="ovt" hidden><div class="ovtph" id="ovtph0"></div><div class="ovtph r" id="ovtph1"></div><div class="snow" id="ovtsnow" aria-hidden="true"></div><svg class="tvgar" id="ovtgar" viewBox="0 0 1600 56" aria-hidden="true"></svg><div class="logo"><svg class="holly" viewBox="0 0 120 70" aria-hidden="true"><path d="M58 40C46 22 26 14 4 18c6 6 4 12 10 14-4 4 0 10 6 10-2 6 4 10 10 8 4 6 12 4 14 0 6 2 12-2 14-10z" fill="#2e8b57" stroke="#0d3b2a" stroke-width="3"/><path d="M62 40c12-18 32-26 54-22-6 6-4 12-10 14 4 4 0 10-6 10 2 6-4 10-10 8-4 6-12 4-14 0-6 2-12-2-14-10z" fill="#3aa268" stroke="#0d3b2a" stroke-width="3"/><circle cx="52" cy="46" r="9" fill="#d62839" stroke="#0d3b2a" stroke-width="2.5"/><circle cx="68" cy="46" r="9" fill="#e23b4c" stroke="#0d3b2a" stroke-width="2.5"/><circle cx="60" cy="58" r="9" fill="#c81f31" stroke="#0d3b2a" stroke-width="2.5"/><circle cx="49" cy="43" r="2.5" fill="#fff" opacity=".7"/><circle cx="65" cy="43" r="2.5" fill="#fff" opacity=".7"/></svg><span class="l1">Christmas</span><span class="l2">FEUD</span><span class="ltag">The Christmas party game show</span></div><div class="tvvs" id="ovtvs"><b id="ovtn0"></b><i>vs</i><b id="ovtn1"></b></div></div>
     <div class="ov ovad" id="ovad" hidden><div class="adsc" id="adsc"></div><div class="adtag">PAID PROGRAMMING</div><div class="adcap" id="adcap"></div></div>
     <div class="ov ovs" id="ovs"><div class="card"><h2>Ready the TV board</h2><p>Click anywhere to turn on sound and go full screen.</p><p>Double-click the board any time to leave or re-enter full screen.</p><span class="go">Start the show ♪</span></div></div>
   </div>
@@ -410,7 +428,7 @@ textarea{width:100%;min-height:50vh;font-size:16px;line-height:1.45;background:#
       <button class="btn mt" id="lrquit" type="button">Quit to a new game</button>
     </div>
 
-    <div class="sec htitle" id="htitle" hidden><p>The TV is showing the title screen, and the theme music is playing.</p><p class="tnh">Name the teams:</p><div class="tnames"><input id="htn0" maxlength="28" aria-label="Left team name" placeholder="Left team" autocomplete="off"><span>vs</span><input id="htn1" maxlength="28" aria-label="Right team name" placeholder="Right team" autocomplete="off"></div><button class="btn gold big" id="bTitle" type="button">Start round 1</button></div>
+    <div class="sec htitle" id="htitle" hidden><p>The TV is showing the title screen, and the theme music is playing.</p><p class="tnh">Pick a matchup, or type your own team names:</p><div class="tpre" id="tpre"><button type="button" data-p="0">🏡 Saddle Ridge vs Pennbrook</button><button type="button" data-p="1">Boys vs Girls</button><button type="button" data-p="-1">Custom (no photos)</button></div><div class="tnames"><input id="htn0" maxlength="28" aria-label="Left team name" placeholder="Left team" autocomplete="off"><span>vs</span><input id="htn1" maxlength="28" aria-label="Right team name" placeholder="Right team" autocomplete="off"></div><button class="btn gold big" id="bTitle" type="button">Start round 1</button></div>
     <div class="sec" id="hmain">
       <h3 id="hqn">Question 1 of 14</h3>
       <h2 id="hq"></h2>
@@ -661,7 +679,7 @@ const nm=i=>S.teams[i].name.trim()||(i?"Right team":"Left team");
 function bump(){seq++;if(S)S.at=Math.max(Date.now(),(S.at||0)+1)}
 function persist(){try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}}
 function payload(){const q=cur();let winner=-1;if(S.over){const[a,b]=S.teams;winner=a.score===b.score?2:a.score>b.score?0:1}
-return{v:1,hid,seq,at:S.at||0,ad:S.ad&&ADS[S.ad.id]?{id:S.ad.id,n:S.ad.n,x:!!S.ad.x}:null,st:S.control!=null&&S.strikes>=3&&!S.awarded&&!S.over&&!S.lr,tb:S.round>ROUNDS,fin:S.round===ROUNDS,lr:S.lr?lrPayload():null,key:`${S.gid}:${S.qi}:${S.round}`,teams:S.teams.map((t,i)=>({name:(t.name.trim()||(i?"Right team":"Left team")).slice(0,28),score:t.score})),q:S.showQ?q.q.slice(0,160):"",a:q.a.map((a,i)=>S.rev.includes(i)?[String(a[0]).slice(0,40),a[1]]:null),strikes:S.strikes,xseq:S.xseq,xn:S.xn,ti:!!S.title&&!S.lr&&!S.over,bank:S.awarded?0:S.bank*S.mult,mult:S.mult,round:S.round,control:S.control,aseq:S.aseq,award:S.lastAward,over:S.over,winner}}
+return{v:1,hid,seq,at:S.at||0,ad:S.ad&&ADS[S.ad.id]?{id:S.ad.id,n:S.ad.n,x:!!S.ad.x}:null,st:S.control!=null&&S.strikes>=3&&!S.awarded&&!S.over&&!S.lr,tb:S.round>ROUNDS,fin:S.round===ROUNDS,lr:S.lr?lrPayload():null,key:`${S.gid}:${S.qi}:${S.round}`,teams:S.teams.map((t,i)=>({name:(t.name.trim()||(i?"Right team":"Left team")).slice(0,28),score:t.score,bg:TBGK.includes(t.bg)?t.bg:""})),q:S.showQ?q.q.slice(0,160):"",a:q.a.map((a,i)=>S.rev.includes(i)?[String(a[0]).slice(0,40),a[1]]:null),strikes:S.strikes,xseq:S.xseq,xn:S.xn,ti:!!S.title&&!S.lr&&!S.over,bank:S.awarded?0:S.bank*S.mult,mult:S.mult,round:S.round,control:S.control,aseq:S.aseq,award:S.lastAward,over:S.over,winner}}
 function broadcast(){const p=payload();try{bc&&bc.postMessage(p)}catch(e){}if(pc&&pcOpen)try{pc.send(p)}catch(e){}if(room)room.emit("state",p).then(()=>{if(sendErr){sendErr="";conn()}}).catch(e=>{sendErr=e&&e.code==="not_permitted"?"Only the page's owner or an editor can host":"";conn()})}
 let undoMsg="";
 function change(fn,label){stopSeq();lrMsg="";undoMsg="";hist.push({s:JSON.stringify(S),l:label||"last step"});if(hist.length>50)hist.shift();S.title=false;fn();bump();persist();hRender();broadcast()}
@@ -684,7 +702,7 @@ $("hx").innerHTML=[0,1,2].map(i=>`<span class="sx${i<S.strikes?" on":""}">X</spa
 $("bX").textContent=S.strikes>=3?"Steal missed (X)":"Wrong answer (X)";$("bX").disabled=S.awarded||S.over;
 for(let i=0;i<2;i++){const inp=$("hn"+i);if(document.activeElement!==inp)inp.value=S.teams[i].name;const tin=$("htn"+i);if(document.activeElement!==tin)tin.value=S.teams[i].name;$("hs"+i).textContent=S.teams[i].score;$("hm"+i).classList.toggle("ctrl",S.control===i&&!(S.strikes>=3&&!S.awarded));$("hm"+i).classList.toggle("steal",S.control===1-i&&S.strikes>=3&&!S.awarded&&!S.over);document.querySelector(`[data-ctl="${i}"]`).classList.toggle("on",S.control===i);$("bA"+i).textContent=`Award to ${nm(i)}`;$("bA"+i).disabled=S.awarded||S.bank===0}
 document.querySelectorAll("#hmult button").forEach(b=>b.classList.toggle("on",+b.dataset.m===S.mult));
-{const tl=!!S.title&&!S.lr&&!S.over;$("htitle").hidden=!tl;$("bTitle").textContent=S.round===1&&!S.rev.length&&!S.strikes&&S.teams.every(t=>!t.score)?"Start round 1":"Back to the game";$("bIntro").textContent=tl?"Title screen on TV: on":"Title screen on TV: off";$("bIntro").classList.toggle("on",tl)}
+{const tl=!!S.title&&!S.lr&&!S.over;$("htitle").hidden=!tl;{const k=TPRE.findIndex(q=>q.every((x,i)=>S.teams[i].bg===x[1]));document.querySelectorAll("#tpre button").forEach(b=>b.classList.toggle("on",+b.dataset.p===k))}$("bTitle").textContent=S.round===1&&!S.rev.length&&!S.strikes&&S.teams.every(t=>!t.score)?"Start round 1":"Back to the game";$("bIntro").textContent=tl?"Title screen on TV: on":"Title screen on TV: off";$("bIntro").classList.toggle("on",tl)}
 $("bShowQ").textContent=S.showQ?"Question shown on TV: on":"Question shown on TV: off";$("bShowQ").classList.toggle("on",S.showQ);
 $("hpick").innerHTML=S.qs.map((q,i)=>`<option value="${i}"${i===S.qi?" selected":""}>${S.played.includes(i)?"Played: ":""}${i+1}. ${esc(q.q)}</option>`).join("");
 const h=hist[hist.length-1];$("bUndo").disabled=!h;{const u=h?`Undo: ${h.l}`:"Nothing to undo";$("bUndo").title=u;$("bUndo").setAttribute("aria-label",u)}foRender();
@@ -776,6 +794,7 @@ function lrSetup(){
 $("hadl").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.adx){if(S.ad)S.ad.x=true}else if(ADS[b.dataset.ad]){S.ad={id:b.dataset.ad,n:Date.now(),x:false};adMark()}else return;bump();persist();hRender();broadcast()};
 setInterval(()=>{if(S&&adOn()!==adWas)hRender()},1000);
 $("bIntro").onclick=()=>{S.title=!S.title;bump();persist();hRender();broadcast()};
+$("tpre").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=+b.dataset.p,pr=TPRE[k];S.teams.forEach((t,i)=>{if(pr){t.name=pr[i][0];t.bg=pr[i][1]}else{t.bg="";if(TPRE.some(q=>q[i][0]===t.name))t.name=i?"Group Two":"Group One"}});bump();persist();hRender();broadcast()};
 $("bTitle").onclick=()=>change(()=>{},"hide the title screen");
 $("bLR").onclick=()=>change(()=>{const[a,b]=S.teams;S.lr=lrFresh(a.score>=b.score?0:1)},"start lightning round");
 $("lrgo").onclick=lrTimer;
@@ -785,11 +804,11 @@ $("lrstage").addEventListener("click",e=>{const L=S.lr;if(!L)return;if(e.target.
 $("lrquit").onclick=()=>{if(confirm("End the lightning round and start a new game?"))change(newGame,"start a new game")};
 setInterval(()=>{const L=S.lr;if(autoT&&!S.lr){const n=Math.max(0,Math.ceil((autoAt-Date.now())/1000));$("bNext").textContent=`Lightning round in ${n}… (tap to go now)`}if(!L||!L.t.end)return;if(lrLeft()<=0){L.t={left:0,end:null};L.tseq++;if(L.ph==="play")lrEndTurn(L);bump();persist();broadcast();hRender()}else lrClock()},200)}
 function nextQ(){const n=S.qs.length;for(let k=1;k<=n;k++){const c=(S.qi+k)%n;if(!S.played.includes(c))return c}return -1}
-function newGame(){const adk=S.adk|0,names=S.teams.map(t=>t.name),played=S.played.slice(),qi=S.qi,qs=S.qs,sq=S.showQ;if(!played.includes(qi))played.push(qi);if(S.lr)S.lr.qis.forEach(i=>{if(!played.includes(i))played.push(i)});S=fresh(qs);S.teams.forEach((t,i)=>t.name=names[i]);S.showQ=sq;S.adk=adk;S.played=played;S.qi=qi;let j=nextQ();if(j<0){S.played=[];j=0}S.qi=j;roundReset()}
+function newGame(){const adk=S.adk|0,names=S.teams.map(t=>t.name),bgs=S.teams.map(t=>t.bg||""),played=S.played.slice(),qi=S.qi,qs=S.qs,sq=S.showQ;if(!played.includes(qi))played.push(qi);if(S.lr)S.lr.qis.forEach(i=>{if(!played.includes(i))played.push(i)});S=fresh(qs);S.teams.forEach((t,i)=>{t.name=names[i];t.bg=bgs[i]});S.showQ=sq;S.adk=adk;S.played=played;S.qi=qi;let j=nextQ();if(j<0){S.played=[];j=0}S.qi=j;roundReset()}
 let nextAt=0;function next(){if(Date.now()-nextAt<700)return;nextAt=Date.now();if(S.over){change(newGame,"start the next game");return}if(!S.lr&&S.round%2===0&&S.adr!==adKey()&&!adDone.has(adKey())&&!adOn())adAuto();const end=S.round>=ROUNDS&&!tied();
 change(()=>{if(!S.played.includes(S.qi))S.played.push(S.qi);const j=end?-1:nextQ();if(j<0){S.over=true;if(!tied())S.lr=lrFresh(S.teams[0].score>S.teams[1].score?0:1);return}S.qi=j;S.round++;roundReset()},end?"go to the lightning round":"next question")}
 
-function hostStart(d){S=d&&d.teams&&d.qs?d:null;if(!S){try{const t=localStorage.getItem(SKEY);if(t){const v=JSON.parse(t);if(v&&v.teams&&v.qs)S=v}}catch(e){}}if(S&&S.qv!==QV&&!savedQs()){const names=S.teams.map(t=>t.name);S=fresh();S.teams.forEach((t,i)=>t.name=names[i]);roundReset()}if(!S){S=fresh();roundReset()}
+function hostStart(d){S=d&&d.teams&&d.qs?d:null;if(!S){try{const t=localStorage.getItem(SKEY);if(t){const v=JSON.parse(t);if(v&&v.teams&&v.qs)S=v}}catch(e){}}if(S&&S.qv!==QV&&!savedQs()){const names=S.teams.map(t=>t.name),bgs=S.teams.map(t=>t.bg||"");S=fresh();S.teams.forEach((t,i)=>{t.name=names[i];t.bg=bgs[i]});roundReset()}if(!S){S=fresh();roundReset()}
 S.at=Math.max(Date.now(),(S.at||0)+1);S.showQ=S.showQ!==false;S.xseq=S.xseq|0;S.aseq=S.aseq|0;S.title=!!S.title;S.gid=S.gid||"g";S.lr=S.lr||null;if(S.fo===undefined)S.fo=S.control==null&&!S.awarded?{step:"open"}:null;
 window.claude?.hot?.snapshot?.(()=>S);
 addEventListener("storage",e=>{if(e.key!==SKEY||!e.newValue)return;try{const v=JSON.parse(e.newValue);if(v&&v.teams&&v.qs&&(v.at||0)>(S.at||0)){stopSeq();S=v;hist=[];undoMsg="";hRender()}}catch(_){}});
@@ -820,7 +839,7 @@ const closeEd=()=>{$("ed").hidden=true;$("bEd").focus()};
 $("bEd").onclick=()=>{$("edTx").value=ser(S.qs);$("edErr").textContent="";$("ed").hidden=false;$("edTx").focus()};
 $("edX").onclick=closeEd;$("ed").addEventListener("click",e=>{if(e.target.id==="ed")closeEd()});
 $("edDef").onclick=()=>{$("edTx").value=ser(DEF);$("edErr").textContent="Built-in questions loaded. Tap Save to use them."};
-$("edSave").onclick=()=>{let qs;try{qs=parse($("edTx").value)}catch(err){$("edErr").textContent=err;return}try{localStorage.setItem(KEY,JSON.stringify(qs))}catch(e){}change(()=>{const names=S.teams.map(t=>t.name);S=fresh(qs);S.teams.forEach((t,i)=>t.name=names[i]);roundReset()},"question edits");closeEd()};
+$("edSave").onclick=()=>{let qs;try{qs=parse($("edTx").value)}catch(err){$("edErr").textContent=err;return}try{localStorage.setItem(KEY,JSON.stringify(qs))}catch(e){}change(()=>{const names=S.teams.map(t=>t.name),bgs=S.teams.map(t=>t.bg||"");S=fresh(qs);S.teams.forEach((t,i)=>{t.name=names[i];t.bg=bgs[i]});roundReset()},"question edits");closeEd()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ed").hidden)closeEd()})}
 
 /* ---------------- TV ---------------- */
@@ -828,7 +847,7 @@ let T=null,tvStarted=false,introT=0,xT=0,stealT=0;
 function flash(big,small,ms,cls){$("ovib").textContent=big;$("ovis").textContent=small;const o=$("ovi");o.classList.toggle("red",!!cls);o.hidden=false;clearTimeout(introT);introT=setTimeout(()=>{o.hidden=true;o.classList.remove("red")},ms)}
 function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);$("stage").style.setProperty("--k",k)}
 function valid(d){return d&&typeof d==="object"&&d.v===1&&Array.isArray(d.teams)&&d.teams.length===2&&Array.isArray(d.a)&&d.a.length<=8&&typeof d.key==="string"}
-function clean(d){return{ad:d.ad&&typeof d.ad==="object"&&ADIDS.includes(d.ad.id)&&Number.isFinite(+d.ad.n)?{id:d.ad.id,n:Math.round(+d.ad.n),x:!!d.ad.x}:null,hid:str(d.hid,20),seq:num(d.seq),at:Number.isFinite(+d.at)?Math.max(0,Math.round(+d.at)):0,st:!!d.st,key:str(d.key,60),teams:d.teams.map(t=>({name:str(t&&t.name,28),score:num(t&&t.score)})),q:str(d.q,160),a:d.a.map(x=>Array.isArray(x)?[str(x[0],40),num(x[1])]:null),strikes:Math.min(3,Math.max(0,num(d.strikes))),xseq:num(d.xseq),ti:!!d.ti,xn:Math.min(3,Math.max(1,num(d.xn))),bank:num(d.bank),mult:Math.min(3,Math.max(1,num(d.mult))),round:Math.max(1,num(d.round)),control:d.control===0||d.control===1?d.control:null,aseq:num(d.aseq),lr:cleanLR(d.lr),award:d.award&&(d.award.t===0||d.award.t===1)?{t:d.award.t,p:num(d.award.p)}:null,over:!!d.over,winner:[0,1,2].includes(d.winner)?d.winner:-1,tb:!!d.tb,fin:!!d.fin}}
+function clean(d){return{ad:d.ad&&typeof d.ad==="object"&&ADIDS.includes(d.ad.id)&&Number.isFinite(+d.ad.n)?{id:d.ad.id,n:Math.round(+d.ad.n),x:!!d.ad.x}:null,hid:str(d.hid,20),seq:num(d.seq),at:Number.isFinite(+d.at)?Math.max(0,Math.round(+d.at)):0,st:!!d.st,key:str(d.key,60),teams:d.teams.map(t=>({name:str(t&&t.name,28),score:num(t&&t.score),bg:t&&TBGK.includes(t.bg)?t.bg:""})),q:str(d.q,160),a:d.a.map(x=>Array.isArray(x)?[str(x[0],40),num(x[1])]:null),strikes:Math.min(3,Math.max(0,num(d.strikes))),xseq:num(d.xseq),ti:!!d.ti,xn:Math.min(3,Math.max(1,num(d.xn))),bank:num(d.bank),mult:Math.min(3,Math.max(1,num(d.mult))),round:Math.max(1,num(d.round)),control:d.control===0||d.control===1?d.control:null,aseq:num(d.aseq),lr:cleanLR(d.lr),award:d.award&&(d.award.t===0||d.award.t===1)?{t:d.award.t,p:num(d.award.p)}:null,over:!!d.over,winner:[0,1,2].includes(d.winner)?d.winner:-1,tb:!!d.tb,fin:!!d.fin}}
 function cleanLR(x){if(!x||typeof x!=="object"||!Array.isArray(x.c)||x.c.length!==2)return null;const c=x.c.map(col=>Array.isArray(col)?col.slice(0,8).map(v=>Array.isArray(v)?[str(v[0],40),num(v[1])]:null):[]);if(c[0].length!==c[1].length)return null;
 return{team:x.team===1?1:0,pl:x.pl===1?1:0,h1:!!x.h1,c,tot:num(x.tot),goal:Math.max(1,num(x.goal)),tl:Math.min(99,Math.max(0,+x.tl||0)),tr:!!x.tr,tseq:num(x.tseq),dseq:num(x.dseq),done:!!x.done,ph:["ready","play","reveal","done"].includes(x.ph)?x.ph:"ready",cur:Math.min(7,num(x.cur)),cq:str(x.cq,160),got:Array.isArray(x.got)?x.got.slice(0,8).map(Boolean):[]}}
 let lrEnd=null,lrRest=0,lrSec=-1;
@@ -859,7 +878,7 @@ function countUp(el,from,to){const t0=performance.now(),dur=1200;const step=t=>{
 function showX(n){const o=$("ovx");o.firstElementChild.innerHTML="<span>X</span>".repeat(n);o.hidden=false;clearTimeout(xT);xT=setTimeout(()=>o.hidden=true,1300)}
 function intro(d){$("ovib").textContent=d.tb?"Tiebreaker":d.fin?"Final round":`Round ${d.round}`;$("ovis").textContent=d.mult===2?"Double points":d.mult===3?"Triple points":"";const o=$("ovi");o.classList.remove("red");o.hidden=false;clearTimeout(introT);introT=setTimeout(()=>o.hidden=true,2400)}
 function tvApply(raw){if(!valid(raw))return;const d=clean(raw),p=T;if(p&&(d.at<p.at||d.hid===p.hid&&d.seq<=p.seq))return;T=d;
-const live=!!p&&tvStarted;$("ovt").hidden=!d.ti;$("ovtn0").textContent=d.teams[0].name;$("ovtn1").textContent=d.teams[1].name;
+const live=!!p&&tvStarted;$("ovt").hidden=!d.ti;$("ovtn0").textContent=d.teams[0].name;$("ovtn1").textContent=d.teams[1].name;{let ph=false;for(let i=0;i<2;i++){const bg=d.teams[i].bg,u=bg?`url(${TBG[bg]})`:"",o=$("ovtph"+i),b=$("tbg"+i);if(bg)ph=true;if(o.dataset.bg!==bg){o.dataset.bg=bg;if(u)o.style.backgroundImage=u;b.style.backgroundImage=u||"none"}o.classList.toggle("on",!!bg);$("tt"+i).classList.toggle("has",!!bg)}$("ovt").classList.toggle("ph",ph)}
 $("ovw").hidden=!d.over;if(d.over){$("ovw").classList.remove("title");$("ovwj").hidden=true;const[a,b]=d.teams;$("ovw").querySelector("h2").textContent=d.winner===2?"It's a tie!":`${d.winner===0?a.name:b.name} wins!`;$("ovwp").textContent=`${a.name} ${a.score}, ${b.name} ${b.score}`;$("ovwb").hidden=false;$("ovwb").textContent="Merry Christmas!";if(live&&!p.over)sWin()}
 if(!p||d.key!==p.key){buildBoard(d);if(live&&!d.over&&!d.ti){intro(d);sIntro()}}
 else{let added=0;d.a.forEach((x,i)=>{const was=p.a[i];if(x&&!was){setTile(i,x,true);added++}else if(!x&&was)setTile(i,null,true);else if(x&&was&&(x[0]!==was[0]||x[1]!==was[1]))setTile(i,x,false)});if(live&&added===1)sDing();else if(live&&added>1)sBell()}
@@ -954,6 +973,7 @@ drip3:{name:"Drip: The coffee crawl",sc:[ADBUMP,
  {h:`<div class="adin"><div class="admid" style="animation:adup .6s both">Two locations. Zero excuses.</div><div class="pins"><div class="road"></div><div class="pin" style="left:40px;top:40px;animation-delay:.6s"><i></i><b>Dallas</b></div><div class="pin" style="right:40px;top:40px;animation-delay:1.6s"><i></i><b>Pittston</b></div></div></div>`,say:[{t:"Two locations. Zero excuses."},{t:"Dallas... and Pittston!",c:"Dallas… and Pittston!"}]},
  {rays:1,h:DRIPEND("Stamp collecting may lead to mild obsession. Winning not guaranteed. Being caffeinated is. Drip Coffee Co. is not responsible for road trips taken in pursuit of stamp number eight."),say:[{t:"Drip Coffee Company. Stay grounded."},{t:"Winning not guaranteed. Being caffeinated is.",r:1.4}],hold:900},
  ADBACK]}};
+const TBG={saddle:"ads/team-saddle.jpg",penn:"ads/team-penn.jpg",boys:"ads/team-boys.jpg",girls:"ads/team-girls.jpg"},TBGK=Object.keys(TBG),TPRE=[[["Saddle Ridge","saddle"],["Pennbrook","penn"]],[["Boys","boys"],["Girls","girls"]]];
 const ADIDS=["drip","clare","francis","drip2","nate","chloe","drip3","wise"].filter(k=>ADS[k]).concat(Object.keys(ADS).filter(k=>!["drip","clare","francis","drip2","nate","chloe","drip3","wise"].includes(k))),ADORD=ADIDS;
 ADIDS.forEach(k=>{const A=ADS[k];A.dur=A.dur||A.sc.reduce((t,sc)=>t+350+(sc.hold||450)+sc.say.reduce((u,l)=>u+1500+l.t.split(/\s+/).length*420/(l.r||1),0),4000)});
 let adGen=0,adVoiceC={};
