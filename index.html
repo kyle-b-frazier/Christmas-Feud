@@ -799,13 +799,15 @@ function lrResume(){const L=S.lr;if(L&&L.ph==="reveal"&&!seqT)seqT=setTimeout(lr
 let adT=null;const adDone=new Set(),adKey=()=>`${S.gid}:${S.lr?"lr":S.round}`;
 function adMark(){S.adr=adKey();adDone.add(S.adr)}
 const adWant=()=>(S.lr?!!S.lr.done:!S.over&&S.awarded&&S.round%2===0)&&S.adr!==adKey()&&!adDone.has(adKey())&&!adOn();
-function adAuto(){const k=(S.adk|0)%ADORD.length;S.ad={id:ADORD[k],n:Date.now(),x:false};S.adk=k+1;adMark()}
+/* the last commercial shown is remembered on this phone across games, so the next one continues the list */
+function adLast(id){try{localStorage.setItem("cf-adlast",id)}catch(e){}}
+function adAuto(){let l="";try{l=localStorage.getItem("cf-adlast")||""}catch(e){}const i=ADORD.indexOf(l),k=i<0?(S.adk|0)%ADORD.length:(i+1)%ADORD.length;S.ad={id:ADORD[k],n:Date.now(),x:false};S.adk=k+1;adLast(ADORD[k]);adMark()}
 function autoAd(){if(!adWant()){if(adT){clearTimeout(adT);adT=null}return}if(adT)return;const go=()=>{adT=null;if(!adWant())return;if(seqT){adT=setTimeout(go,800);return}adAuto();bump();persist();hRender();broadcast()};adT=setTimeout(go,S.lr?8000:3000)}
 let autoT=null,autoAt=0;const AUTOLR=10000;
 const autoWant=()=>!S.lr&&!S.over&&S.awarded&&S.round>=ROUNDS&&!tied();
 function autoLR(){if(!autoWant()){if(autoT){clearTimeout(autoT);autoT=null}return}if(autoT)return;autoAt=Date.now()+AUTOLR;const go=()=>{autoT=null;if(!autoWant())return;if(adOn()){autoAt=Date.now()+5000;autoT=setTimeout(go,5000);return}if(seqT){autoT=setTimeout(go,1000);return}nextAt=0;next()};autoT=setTimeout(go,AUTOLR)}
 function lrSetup(){
-$("hadl").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.adx){if(S.ad)S.ad.x=true}else if(ADS[b.dataset.ad]){S.ad={id:b.dataset.ad,n:Date.now(),x:false};adMark()}else return;bump();persist();hRender();broadcast()};
+$("hadl").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.adx){if(S.ad)S.ad.x=true}else if(ADS[b.dataset.ad]){S.ad={id:b.dataset.ad,n:Date.now(),x:false};adLast(b.dataset.ad);adMark()}else return;bump();persist();hRender();broadcast()};
 setInterval(()=>{if(S&&adOn()!==adWas)hRender()},1000);
 $("bIntro").onclick=()=>{S.title=!S.title;bump();persist();hRender();broadcast()};
 let mxT=0;setInterval(()=>{const e=$("hmxc");if(!e||!S)return;const n=S.mxe?Math.ceil((S.mxe-Date.now())/1000):0;e.hidden=!(n>0&&S&&S.title);e.textContent=`Matchup on the TV! The game starts by itself in ${n}s.`},250);
