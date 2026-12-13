@@ -699,11 +699,11 @@ function lrStep(){seqT=null;const L=S.lr;if(!L||L.ph!=="reveal")return;const k=L
 if(i<0){if(k===0){L.pl=1;L.ph="ready";L.cur=0;L.hide1=true;L.t={left:LRSEC[1],end:null}}else{L.ph="done";L.done=true}bump();persist();hRender();broadcast();return}
 L.shown[k][i]=true;bump();persist();seqT=setTimeout(lrStep,L.shown[k].some(x=>!x)?LRGAP:LRGAP+1500);hRender();broadcast()}
 function lrResume(){const L=S.lr;if(L&&L.ph==="reveal"&&!seqT)seqT=setTimeout(lrStep,LRGAP)}
-let adT=null;const adDone=new Set(),adKey=()=>`${S.gid}:${S.round}`;
+let adT=null;const adDone=new Set(),adKey=()=>`${S.gid}:${S.lr?"lr":S.round}`;
 function adMark(){S.adr=adKey();adDone.add(S.adr)}
-const adWant=()=>!S.lr&&!S.over&&S.awarded&&S.round%2===0&&S.adr!==adKey()&&!adDone.has(adKey())&&!adOn();
+const adWant=()=>(S.lr?!!S.lr.done:!S.over&&S.awarded&&S.round%2===0)&&S.adr!==adKey()&&!adDone.has(adKey())&&!adOn();
 function adAuto(){const k=(S.adk|0)%ADORD.length;S.ad={id:ADORD[k],n:Date.now(),x:false};S.adk=k+1;adMark()}
-function autoAd(){if(!adWant()){if(adT){clearTimeout(adT);adT=null}return}if(adT)return;const go=()=>{adT=null;if(!adWant())return;if(seqT){adT=setTimeout(go,800);return}adAuto();bump();persist();hRender();broadcast()};adT=setTimeout(go,3000)}
+function autoAd(){if(!adWant()){if(adT){clearTimeout(adT);adT=null}return}if(adT)return;const go=()=>{adT=null;if(!adWant())return;if(seqT){adT=setTimeout(go,800);return}adAuto();bump();persist();hRender();broadcast()};adT=setTimeout(go,S.lr?8000:3000)}
 let autoT=null,autoAt=0;const AUTOLR=10000;
 const autoWant=()=>!S.lr&&!S.over&&S.awarded&&S.round>=ROUNDS&&!tied();
 function autoLR(){if(!autoWant()){if(autoT){clearTimeout(autoT);autoT=null}return}if(autoT)return;autoAt=Date.now()+AUTOLR;const go=()=>{autoT=null;if(!autoWant())return;if(adOn()){autoAt=Date.now()+5000;autoT=setTimeout(go,5000);return}if(seqT){autoT=setTimeout(go,1000);return}nextAt=0;next()};autoT=setTimeout(go,AUTOLR)}
@@ -903,9 +903,9 @@ window.feudAds={ADS,ADIDS,play:id=>adPlay(id),stop:()=>adStop()};
 function adStop(){adGen++;try{speechSynthesis.cancel()}catch(e){}$("ovad").hidden=true;$("adsc").innerHTML="";$("adcap").textContent="";tvMusic()}
 function tvAd(d,p,live){const a=d.ad,b=p&&p.ad;if(a&&!a.x&&live&&(!b||a.n!==b.n))adPlay(a.id);else if(a&&a.x&&!(b&&b.x&&b.n===a.n)&&!$("ovad").hidden)adStop()}
 const adOn=()=>!!S&&!!S.ad&&!S.ad.x&&!!ADS[S.ad.id]&&Date.now()-S.ad.n<ADS[S.ad.id].dur;let adWas=false;
-function adRender(){const show=!S.lr&&!S.over&&(S.awarded||!!S.title);$("hads").hidden=!show;const on=adOn();adWas=on;
+function adRender(){const show=S.lr?!!S.lr.done:!S.over&&(S.awarded||!!S.title);$("hads").hidden=!show;const on=adOn();adWas=on;
 $("hadl").innerHTML=on?`<button class="btn red" data-adx="1" type="button">Stop the ad</button>`:ADIDS.map(k=>`<button class="btn gold" data-ad="${k}" type="button">▶ ${esc(ADS[k].name)}</button>`).join("");
-$("hadm").textContent=on?`“${ADS[S.ad.id].name}” is playing on the TV (about a minute). Wait for it to finish before the next round.`:"An ad plays by itself after rounds 2 and 4. You can also play one here."}
+$("hadm").textContent=on?`“${ADS[S.ad.id].name}” is playing on the TV (about a minute). Wait for it to finish before the next round.`:S.lr?"A last ad plays by itself a few seconds after the lightning round. You can also play one here.":"An ad plays by itself after rounds 2 and 4, and again after the lightning round. You can also play one here."}
 function tvMusic(){const w=$("ovw"),want=(tvStarted||!!ac&&ac.state==="running")&&!$("tv").hidden&&$("ovad").hidden&&(!$("ovt").hidden||!w.hidden&&w.classList.contains("title"));if(want)sLoop.start();else sLoop.stop()}
 function pickMusic(){const h=$("pickhint");if($("pick").hidden){if($("tv").hidden)sLoop.stop();else tvMusic();return}try{ac=ac||new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
 if(ac.state==="running"){h.hidden=true;sLoop.start();return}h.hidden=false;try{const r=ac.resume();r&&r.then&&r.then(()=>{if(!$("pick").hidden&&ac.state==="running"){h.hidden=true;sLoop.start()}}).catch(()=>{})}catch(e){}}
