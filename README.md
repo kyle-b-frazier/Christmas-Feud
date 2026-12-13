@@ -8,7 +8,7 @@ The game uses two screens. The TV shows only the game board, and the host runs e
 ### Option A: GitHub Pages (no Claude needed)
 One-time setup: in this repository on GitHub, go to **Settings → Pages**. Under **Build and deployment**, set **Source** to **Deploy from a branch**, pick **main** and **/ (root)**, and click **Save**. After a minute or two the game is live at:
 
-**https://kyle-b-frazier.github.io/Family-Fued---Christmas-Party/**
+**https://kyle-b-frazier.github.io/Christmas-Feud/**
 
 1. **On the TV:** open that link on the computer connected to the TV, choose **This is the TV**, and click **Start the show ♪** to turn on sound and go full screen. The Christmas Feud title screen comes up with the theme music playing on a loop. The TV shows a 4-letter **game code** and a QR code.
 2. **On the host's phone:** scan the QR code with the phone's camera. Or open the same link, choose **This is the host's phone**, and type the game code. The top bar turns green and says **TV … connected**.
