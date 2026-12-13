@@ -88,7 +88,7 @@ button{cursor:pointer}
 .tvteam{background:var(--panel);border:5px solid #ffffff1f;border-radius:28px;display:grid;place-items:center;align-content:center;text-align:center;padding:8px 22px;transition:border-color .3s,box-shadow .3s}
 .tvteam{position:relative}
 .tbgi{position:absolute;inset:0;border-radius:23px;background:center 35%/cover no-repeat;opacity:0;transition:opacity .8s;overflow:hidden;z-index:0}
-#tt0.pp .tbgi{right:auto;width:46%;background-position:center 26%;border-radius:23px 0 0 23px;-webkit-mask-image:linear-gradient(90deg,#000 65%,transparent);mask-image:linear-gradient(90deg,#000 65%,transparent)}#tt1.pp .tbgi{left:auto;width:46%;background-position:center 26%;border-radius:0 23px 23px 0;-webkit-mask-image:linear-gradient(270deg,#000 65%,transparent);mask-image:linear-gradient(270deg,#000 65%,transparent)}.tvteam.pp .tbgi::after{background:linear-gradient(#0000,#0814224d)}#tt0.pp .nm,#tt0.pp .sc{padding-left:42%}#tt1.pp .nm,#tt1.pp .sc{padding-right:42%}
+#tt0.pp .tbgi{right:auto;width:46%;background-position:center 26%;border-radius:23px 0 0 23px;-webkit-mask-image:linear-gradient(90deg,#000 65%,transparent);mask-image:linear-gradient(90deg,#000 65%,transparent)}#tt1.pp .tbgi{left:auto;width:46%;background-position:center 26%;border-radius:0 23px 23px 0;-webkit-mask-image:linear-gradient(to left,#000 65%,transparent);mask-image:linear-gradient(to left,#000 65%,transparent)}.tvteam.pp .tbgi::after{background:linear-gradient(#0000,#0814224d)}#tt0.pp .nm,#tt0.pp .sc{padding-left:42%}#tt1.pp .nm,#tt1.pp .sc{padding-right:42%}
 .tbgi::after{content:"";position:absolute;inset:0;background:linear-gradient(#08142233,#081422b8);transition:background .3s}
 .tvteam.has .tbgi{opacity:1}
 .tvteam.ctrl .tbgi::after{background:linear-gradient(#1d6b4555,#0e4a2ee0)}
@@ -97,7 +97,7 @@ button{cursor:pointer}
 .tvteam::before{z-index:2}
 .tvteam.has .nm{text-shadow:0 3px 10px #000c}
 .ovtph{position:absolute;top:0;bottom:0;left:0;width:58%;background:center/cover no-repeat;opacity:0;transition:opacity 1s;-webkit-mask-image:linear-gradient(90deg,#000 45%,#0000);mask-image:linear-gradient(90deg,#000 45%,#0000);animation:ovtkb 24s ease-in-out infinite alternate}
-.ovtph.r{left:auto;right:0;-webkit-mask-image:linear-gradient(270deg,#000 45%,#0000);mask-image:linear-gradient(270deg,#000 45%,#0000);animation-delay:-12s}
+.ovtph.r{left:auto;right:0;-webkit-mask-image:linear-gradient(to left,#000 45%,#0000);mask-image:linear-gradient(to left,#000 45%,#0000);animation-delay:-12s}
 .ovtph::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 50%,#0000,#000a),linear-gradient(#0000 55%,#000b)}
 .ovtph.on{opacity:1}
 .ovtph{will-change:transform,opacity;-webkit-backface-visibility:hidden;backface-visibility:hidden}
@@ -1019,7 +1019,7 @@ drip3:{name:"Drip: The coffee crawl",sc:[ADBUMP,
  {h:`<div class="adin"><div class="admid" style="animation:adup .6s both">Two locations. Zero excuses.</div><div class="pins"><div class="road"></div><div class="pin" style="left:40px;top:40px;animation-delay:.6s"><i></i><b>Dallas</b></div><div class="pin" style="right:40px;top:40px;animation-delay:1.6s"><i></i><b>Pittston</b></div></div></div>`,say:[{t:"Two locations. Zero excuses."},{t:"Dallas... and Pittston!",c:"Dallas… and Pittston!"}]},
  {rays:1,h:DRIPEND("Stamp collecting may lead to mild obsession. Winning not guaranteed. Being caffeinated is. Drip Coffee Co. is not responsible for road trips taken in pursuit of stamp number eight."),say:[{t:"Drip Coffee Company. Stay grounded."},{t:"Winning not guaranteed. Being caffeinated is.",r:1.4}],hold:900},
  ADBACK]}};
-const TBG={saddle:"ads/team-saddle.jpg",penn:"ads/team-penn.jpg",boys:"ads/team-boys.jpg",girls:"ads/team-girls.jpg"},TBGK=Object.keys(TBG),TPRE=[[["Saddle Ridge","saddle"],["Pennbrook","penn"]],[["Boys","boys"],["Girls","girls"]]];
+const TBG={saddle:"img/t1.jpg",penn:"img/t2.jpg",boys:"img/t3.jpg",girls:"img/t4.jpg"},TBGK=Object.keys(TBG),TPRE=[[["Saddle Ridge","saddle"],["Pennbrook","penn"]],[["Boys","boys"],["Girls","girls"]]];
 const ADIDS=["drip","clare","francis","drip2","nate","chloe","drip3","wise","haley"].filter(k=>ADS[k]).concat(Object.keys(ADS).filter(k=>!["drip","clare","francis","drip2","nate","chloe","drip3","wise","haley"].includes(k))),ADORD=ADIDS;
 ADIDS.forEach(k=>{const A=ADS[k];A.dur=A.dur||A.sc.reduce((t,sc)=>t+350+(sc.hold||450)+sc.say.reduce((u,l)=>u+1500+l.t.split(/\s+/).length*420/(l.r||1),0),4000)});
 let adGen=0,adVoiceC={};
