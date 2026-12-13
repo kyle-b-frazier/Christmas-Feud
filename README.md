@@ -51,6 +51,16 @@ The lightning round starts by itself after round 4 (or the tiebreaker). Once rou
 
 **Pause** stops the clock if something goes wrong, and **Finish this player** ends a turn early. Undo works here too: it takes back the last answer you tapped. **Quit to a new game** at the bottom bails out of the lightning round.
 
+### Commercial breaks
+
+After rounds 2 and 4, a goofy one-minute "paid programming" ad plays on the TV by itself, a few seconds after the points are given out. The ads take turns, with the Drip ads alternating with the others: Drip (Wake up!), Joshuwa Clare Real Estate, Drip (Holiday drinks), Bethany Francis Ultrasound, Drip (The coffee crawl), and so on. The order carries on into the next game. After round 4 the lightning round waits for the ad to finish.
+
+Use the **Commercial break** section on the phone (between rounds and on the title screen) to play any ad yourself, or tap **Stop the ad** to cut one short. The narrator is the TV computer's built-in voice (Chrome on Windows or Mac works best), and captions show what is said. The ad photos are in the `ads` folder.
+
+In the lightning round, if a player missed a question or gave an answer that isn't on the board, the reveal shows the start of that question (✗ for not on the board, ⏱ for no answer).
+
+Once the host's phone connects, the TV stops showing the game code at the bottom of the screen.
+
 ### How the game saves
 Every tap on the phone is saved on the phone right away, so reloading the page or closing the browser picks up where you left off. The TV is only a display: it shows whatever the phone last sent, and it catches up after a reload. Each saved state is time-stamped, so the TV ignores old states sent by a forgotten tab or a second phone. If the host page is open in two tabs on the same phone, both follow the newest state. A quick double tap on **Next question** counts only once, so the round number can't skip ahead. Use a single phone as host.
 
